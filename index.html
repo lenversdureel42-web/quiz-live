@@ -152,6 +152,32 @@ h1,h2,h3,p{margin:0}
 
 #stage #themes .th{display:flex;align-items:center;flex-wrap:wrap;gap:0 8px}#themes .th .ic{color:var(--c);width:26px;height:26px;margin:0}#themes small{font-size:15px;color:#c8d6ff;font-weight:500}.inactif{opacity:.45}
 #cl-liste p{display:grid;grid-template-columns:30px 1fr auto;gap:0 10px;align-items:center;margin:5px 0!important;padding:7px 12px;border-radius:11px;background:rgba(255,255,255,.08);color:#fff!important;font-weight:700;line-height:1.2}#cl-liste p.un{background:linear-gradient(90deg,rgba(255,210,26,.36),rgba(255,210,26,.1))}#cl-liste b{color:var(--j)!important;font-style:italic}#cl-liste b .ic{margin:0;width:22px;height:22px}#cl-liste i{grid-column:2/-1;font-style:normal;font-weight:500;font-size:15px;color:#dcc8ff}#cl-liste .vide{display:block}
+
+/* --- contraste renforcé Réglages (fonds pleins, lisible sur iPhone/tablette) --- */
+#opts{background:#070d2e!important;color:#fff!important}
+#opts .barre{background:#132a70!important;color:#fff!important}
+#opts h2,#opts .tetiere,#opts .tetiere span{color:#fff!important;opacity:1!important}
+#opts .tetiere{background:#16295f!important;border:1px solid #5f7fc4!important}
+#opts .tetiere small{color:#d7e2f5!important}
+#opts .carte{background:#101d47!important;border:1px solid #46619f!important;color:#fff!important}
+#opts p,#opts ol,#opts label{color:#eef3ff!important;opacity:1!important}
+#opts label{font-weight:700}
+#opts #l-user,#opts #l-key{color:#fff!important;font-size:19px}
+#opts input,#opts select{background:#050a1e!important;color:#fff!important;border:2px solid #7d97c9!important;-webkit-text-fill-color:#fff}
+#opts input::placeholder{color:#b9c7e2!important;opacity:1}
+#opts button{background:#243a75!important;color:#fff!important;border:2px solid #7d97c9!important;opacity:1!important;-webkit-appearance:none;appearance:none}
+#opts button.fort{background:#c70f18!important;border-color:#ffb3b3!important}
+#opts #btn-disconnect,#opts #btn-clear-key{background:#2c447f!important;color:#fff!important}
+#opts #close{background:#ffc400!important;color:#0b0e16!important;border-color:#ffefad!important}
+#opts .rapide button{background:#243a75!important;color:#fff!important}
+#opts .rapide .actif{background:#c70f18!important}
+#opts #etat-co{background:#243a75!important;color:#fff!important}
+#opts a{color:#ffd21a!important}
+/* Pause + Réglages toujours visibles et tactiles */
+#gear,#pause-rapide{position:absolute;bottom:calc(14px + env(safe-area-inset-bottom));z-index:15;min-height:58px;min-width:58px;border:2px solid #9db6e6;border-radius:14px;padding:0 18px;background:#132a70;color:#fff;font:italic 900 20px/1 var(--f);box-shadow:0 4px 16px rgba(0,0,0,.55);opacity:1!important;pointer-events:auto!important;-webkit-appearance:none;appearance:none}
+#gear{right:2cqw}
+#pause-rapide{left:2cqw}
+.idle #gear,.idle #pause-rapide{opacity:1!important;pointer-events:auto!important}
 </style></head><body>
 <div id="stage"><canvas id="view" aria-hidden="true"></canvas>
 <header id="tete"><h1>QUIZ <i>LIVE</i></h1><div id="cagnotte"><i></i><small>Cagnotte</small><b></b><span></span></div><strong id="phase"></strong></header>
@@ -169,7 +195,7 @@ h1,h2,h3,p{margin:0}
 <div id="comm"><div class="cabine"><canvas id="leo" width="320" height="299"></canvas><i class="live">EN DIRECT</i><p><b>HUGO</b> voix du quiz</p></div><div id="sous"><p id="sousT"></p></div></div>
 <section id="classement"><header><b id="topT"></b><span id="roi"></span></header><div id="top"></div><div id="der"></div><div id="info" hidden></div></section>
 <div id="pause" hidden><div><strong>PAUSE</strong><span>On reprend dans un instant</span></div><button id="reprendre">▶ Reprendre</button></div>
-<button id="gear">⚙️ Réglages</button>
+<button id="pause-rapide" aria-label="Pause">⏸ Pause</button><button id="gear">⚙️ Réglages</button>
 
 <section id="opts" hidden>
  <div class="barre"><div class="titre"><h2>Réglages</h2><p id="version">Quiz Live — version 1</p><span id="etat-co">Non connecté</span></div>
@@ -4019,11 +4045,11 @@ function parler(){
 function couper(){vxJeton++;if(vxDit){const v=!vxDit.sim;vxDit=null;vxFin=vt;sousTitre('');if(v)try{synth().cancel()}catch{}vxLibre=vt+.12}}
 function taire(){vxFile=[];couper();baisser(false)}
 function baisser(v){if(duck&&ac)duck.gain.setTargetAtTime(v?.28:1,ac.currentTime,v?.06:.25)} // moteur et musique à 28 % pendant la voix
-function choisirVoix(){try{const v=synth().getVoices().filter(v=>/^fr/i.test(v.lang)),note=v=>(/fr.FR/i.test(v.lang)?4:0)+(/premium|enhanced|améliorée|natural/i.test(v.name+v.voiceURI)?6:0)+(/thomas|nicolas|google/i.test(v.name)?4:/audrey|aurélie/i.test(v.name)?2:0)-(/eddy|flo|grand|reed|rocko|sandy|shelley|jacques/i.test(v.name)?5:0);vxVoix=v.sort((a,b)=>note(b)-note(a))[0]||null;etatVoix()}catch{}}
+function choisirVoix(){try{const v=synth().getVoices().filter(v=>/^fr/i.test(v.lang)),note=v=>(v.localService?8:0)+(/fr.FR/i.test(v.lang)?4:0)+(/premium|enhanced|améliorée|natural/i.test(v.name+v.voiceURI)?6:0)+(/thomas|nicolas|google/i.test(v.name)?4:/audrey|aurélie/i.test(v.name)?2:0)-(/eddy|flo|grand|reed|rocko|sandy|shelley|jacques/i.test(v.name)?5:0);vxVoix=v.sort((a,b)=>note(b)-note(a))[0]||null;etatVoix()}catch{}}
 const etatVoix=()=>{$('#voix-etat').textContent=!synth()?'Ce navigateur n’a pas de voix : Hugo parle en sous-titres.':S.mute?'Silence complet : Hugo continue en sous-titres.':!S.voice||S.volVoice<=0?'Voix coupée : la case et les sous-titres restent.':vxVoix?'Voix utilisée : '+vxVoix.name+'.':'Voix française par défaut de l’appareil.'};
 try{synth().onvoiceschanged=choisirVoix}catch{}
 // iPhone n'autorise la voix qu'après un premier essai lancé par un toucher.
-function reveilVoix(){if(vxPret||!voixOn())return;vxPret=true;try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;synth().speak(u)}catch{}choisirVoix()}
+function reveilVoix(){if(vxPret)return;vxPret=true;choisirVoix()}
 function sousTitre(t){for(const e of[$('#sousT'),$('#apercuT')]){if(t){let s=t;if(s.length>140)s=s.slice(0,139).replace(/\s+\S*$/,'')+'…';s=s.replace(/ ([!?:;])/g,'\u00a0$1');e.className=s.length>76?'long':'';e.textContent=s;e.parentNode.classList.add('vu')}else e.parentNode.classList.remove('vu')}}
 
 
@@ -4169,7 +4195,7 @@ const opts=v=>{$('#opts').hidden=!v;if(v){majOptions();barre();$('#opts').style.
 $('#gear').onclick=()=>opts(true);$('#close').onclick=()=>opts(false);
 // Passe à la suite : utile hors live, ou si une phase traîne.
 const suitePhase=()=>{if(pause)reprendre();const p=phase=='annonce'?'question':phase=='question'?'revele':phase=='revele'?(numQ>=S.nbQ?'podium':'annonce'):apres(phase);setPhase(p);return'✅ Phase suivante : '+{accueil:'accueil',annonce:'annonce de la question',question:'question',revele:'révélation',podium:'podium',general:'classement général',vote:'vote du thème'}[p]+'.'};
-$('#btn-suite').onclick=()=>testResult(suitePhase());$('#btn-voix').onclick=()=>{$('#voix-etat').textContent=TESTS.commentateur()};
+$('#btn-suite').onclick=()=>testResult(suitePhase());$('#btn-voix').onclick=()=>{$('#voix-etat').textContent=TESTS.voix()};
 $('#btn-connect').onclick=()=>{S.user=$('#o-user').value.trim().replace(/^@/,'');$('#o-user').value=S.user;S.key=$('#o-key').value.trim();save();manualOff=false;reDelay=4000;reconnect()};
 $('#btn-disconnect').onclick=()=>{manualOff=true;dejaRelie=false;clearTimeout(reT);const o=ws;ws=null;setLinked(false);o?.close();status('Déconnecté. Appuie sur Connecter pour relier le chat.','disconnected')};
 $('#btn-clear-key').onclick=()=>{S.key='';$('#o-key').value='';save();$('#cle-etat').textContent='✅ Clé effacée de cet appareil.';if(S.user&&!manualOff)reconnect()};
@@ -4223,7 +4249,7 @@ const TESTS={
  banque(){const T2=Object.entries(SITUATIONS).map(([k,L])=>[k,L.reduce((a,g)=>a+PH[g].length,0)]),n=T2.reduce((a,b)=>a+b[1],0),tout=Object.values(PH).flat(),d=tout.length-new Set(tout).size;let rep=0,av='';for(const g in PH)if(PH[g].length>1)for(let i=0;i<PH[g].length*3;i++){const p=phrase(g);if(p==av)rep++;av=p}return(d||rep?'⚠️':'✅')+' Banque : '+QUESTIONS.length+' questions ('+THEMES.map(c=>CATS[c][0]+' '+PARTH[c].length).join(', ')+'). '+n+' phrases dans '+T2.length+' situations, '+Math.min(...T2.map(x=>x[1]))+' au minimum, '+d+' doublon, '+rep+' répétition immédiate.'},
  plein(){pleinEcran();return plein()?'Sortie du plein écran demandée.':'Plein écran demandé : regarde le message sous la barre si le navigateur refuse.'},
  sections(){const L=[...document.querySelectorAll('.carte')].map(s=>s.id.slice(2)),ko=L.filter(n=>{section(n,true);return document.querySelectorAll('.carte.ouvert').length!=1||!$('#s-'+n).classList.contains('ouvert')});section('tests',true);return ko.length?'⚠️ Sections : '+ko.join(', '):'✅ Sections : '+L.length+' ouvertes tour à tour, une seule à la fois.'},
- voix(){audio();reveilVoix();taire();testing=true;vxLibre=vt;dire('test',{},6);testing=false;const v=voixOn();return vxDit?'✅ Hugo dit : « '+vxDit.t+' » '+(v?'Voix à '+S.volVoice+' %, bouche, geste et sous-titre en même temps.':S.mute?'Silence complet activé : sous-titre et animation seulement.':'Voix coupée : sous-titre et animation seulement.'):'⚠️ Hugo entièrement coupé : affiche la case ou active la voix.'},
+ voix(){audio();reveilVoix();taire();S.voice=true;S.mute=false;if(S.volVoice<80)S.volVoice=100;save();for(const k of['voice','mute','volVoice']){const e=$(F[k]);if(e.type=='checkbox')e.checked=S[k];else e.value=S[k]}choisirVoix();testing=true;vxLibre=vt;dire('test',{},6);testing=false;if(vxDit)vxDit.sim=true;const t=vxDit?.t||'Bonjour le live, ici Hugo, vous m’entendez ?';sousTitre(t);if(!synth())return'⚠️ Ce navigateur n’a pas de voix : Hugo parle en sous-titres.';try{synth().cancel();const parle=(avecVoix)=>{const u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';if(avecVoix&&vxVoix)u.voice=vxVoix;u.rate=1;u.pitch=.9;u.volume=1;u.onstart=()=>{$('#voix-etat').textContent='🔊 Hugo parle : « '+t+' »'};u.onend=()=>{sousTitre('');$('#voix-etat').textContent='✅ Voix terminée. Si tu n’as rien entendu, vérifie le bouton silence de l’iPhone et le volume.'};u.onerror=e=>{if(avecVoix&&vxVoix){vxVoix=null;parle(false)}else $('#voix-etat').textContent='⚠️ Voix refusée par l’appareil ('+(e.error||'erreur')+') : vérifie le bouton silence et réessaie.'};synth().speak(u)};parle(true)}catch(e){return'⚠️ Voix impossible : '+e.message}return'🔊 Test lancé : Hugo dit « '+t+' » Volume 100 %'+(vxVoix?', voix '+vxVoix.name:'')+'.'},
  affichage(){const c0=S.comm,s0=S.sous,t0=S.commTaille,ko=[],cache=$('#opts').hidden;S.comm=S.sous=true;$('#opts').hidden=true;const LQ=QUESTIONS.slice().sort((a,b)=>b.q.length-a.q.length)[0],LR=QUESTIONS.filter(q=>q.faux).sort((a,b)=>Math.max(...[b.bon,...b.faux].map(x=>x.length))-Math.max(...[a.bon,...a.faux].map(x=>x.length)))[0],lg='pseudo_de_24_caracteres_',G=[['accueil',()=>{poser({neuf:1});setPhase('accueil')}],['question longue',()=>{poser({neuf:1,q:{q:LQ.q}});for(let i=0;i<9;i++)testChat(lg+String.fromCharCode(97+i),'abcd'[i%4]);testLike(lg+'a',40)}],['réponses longues',()=>{poser({q:{q:LR.q,choix:[LR.bon,...LR.faux],bonne:0,exp:QUESTIONS.slice().sort((a,b)=>b.exp.length-a.exp.length)[0].exp}});for(let i=0;i<9;i++)testChat(lg+String.fromCharCode(97+i),'abcd'[i%4])}],['révélation',()=>finir()],['plus rapides',()=>{phT=4;consK='';consigneTick()}],['podium',()=>{numQ=S.nbQ;setPhase('podium')}],['général',()=>{TESTS.general()}],['vote',()=>{setPhase('vote');testChat(ID,'3')}],['pause',()=>{poser();setPause(true)}]];
   for(const ta of['petite','moyenne']){S.commTaille=ta;majComm();for(const[n,f]of G){f();$('#alerte').hidden=true;hud();sousTitre('Phrase de contrôle assez longue pour occuper les deux lignes du sous-titre de Hugo, sans jamais déborder de la case !');const L=controle();if(L.length)ko.push(n+' ('+ta+') : '+[...new Set(L)].join(', '));if(pause)reprendre()}}
   $('#opts').hidden=cache;S.comm=c0;S.sous=s0;S.commTaille=t0;majComm();sousTitre('');setPhase('accueil');return ko.length?'⚠️ Affichage à revoir : '+ko.join(' ; '):'✅ Affichage : 9 écrans contrôlés avec les textes les plus longs, en deux tailles : rien n’est recouvert ni coupé.'},
@@ -4277,8 +4303,8 @@ for(const e of['fullscreenchange','webkitfullscreenchange'])document.addEventLis
 
 /* ---------- menu : barre rapide et sections ---------- */
 const bouton=(id,ic,t,on)=>{const e=$(id);if(e._e===ic+t)return;e._e=ic+t;e.replaceChildren(ico(ic),el('span','',t));e.classList.toggle('actif',!!on)};
-function barre(){bouton('#q-pause',pause?'lecture':'pause',pause?'Reprendre':'Pause',pause);bouton('#q-plein',plein()?'reduire':'plein',plein()?'Quitter':'Plein écran',plein());bouton('#q-son',S.mute?'muet':'son',S.mute?'Muet':'Son',S.mute);resumes()}
-$('#q-pause').onclick=()=>setPause(!pause);$('#reprendre').onclick=reprendre;$('#q-plein').onclick=pleinEcran;
+function barre(){const pr=$('#pause-rapide');if(pr)pr.textContent=pause?'▶ Reprendre':'⏸ Pause';bouton('#q-pause',pause?'lecture':'pause',pause?'Reprendre':'Pause',pause);bouton('#q-plein',plein()?'reduire':'plein',plein()?'Quitter':'Plein écran',plein());bouton('#q-son',S.mute?'muet':'son',S.mute?'Muet':'Son',S.mute);resumes()}
+$('#q-pause').onclick=()=>setPause(!pause);$('#pause-rapide').onclick=()=>setPause(!pause);$('#reprendre').onclick=reprendre;$('#q-plein').onclick=pleinEcran;
 $('#q-son').onclick=()=>{const e=$('#o-mute');e.checked=!e.checked;e.dispatchEvent(new Event('change'))};
 const oui=(v,a,b)=>v?a:b;
 function resumes(){if(!$('#r-connexion'))return;txt($('#r-connexion'),$('#etat-co').textContent+(S.user?' · @'+S.user:''));
