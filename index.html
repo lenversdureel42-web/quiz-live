@@ -178,6 +178,36 @@ h1,h2,h3,p{margin:0}
 #gear{right:2cqw}
 #pause-rapide{left:2cqw}
 .idle #gear,.idle #pause-rapide{opacity:1!important;pointer-events:auto!important}
+
+/* --- v2 : TOUS les panneaux Réglages en fond sombre, texte clair --- */
+#opts{color-scheme:dark!important;background:#050b24!important;color:#ffffff!important}
+#opts .barre,#opts .carte,#opts .corps,#opts .corps>div,#opts h3{background:#0d1b45!important;color:#ffffff!important}
+#opts .carte.ouvert{background:#0d1b45!important;border:2px solid #6f8fc9!important}
+#opts .tetiere{background:#16295f!important;color:#ffffff!important;border:2px solid #6f8fc9!important}
+#opts .tetiere span{color:#ffffff!important;opacity:1!important}
+#opts .tetiere small,#opts small{color:#dbe7ff!important;opacity:1!important}
+#opts h2,#opts h4,#opts p,#opts ol,#opts li,#opts label,#opts span,#opts strong,#opts em,#opts i,#opts div{color:#f2f6ff!important;opacity:1!important}
+#opts h4{color:#ffd21a!important}
+#opts p b,#opts li b{color:#ffffff!important}
+#opts #version{color:#ffd21a!important}
+#opts #themes,#opts #themes .th,#opts #cl-liste,#opts .bulle,#opts .apercu{background:#0a173d!important;color:#ffffff!important}
+#opts #themes small,#opts .bulle small,#opts #cl-liste i{color:#dbe7ff!important}
+#opts #cl-liste p{background:#16295f!important;color:#ffffff!important}
+#opts #cl-liste b{color:#ffd21a!important}
+#opts input,#opts select{background:#030819!important;color:#ffffff!important;-webkit-text-fill-color:#ffffff!important;border:2px solid #8aa6d8!important;opacity:1!important}
+#opts select option{background:#0d1b45!important;color:#ffffff!important}
+#opts input::placeholder{color:#c2d2f2!important;opacity:1!important}
+#opts input[type=checkbox]{background:#243a75!important;border:2px solid #8aa6d8!important}
+#opts input[type=checkbox]:checked{background:#ffc400!important}
+#opts input[type=range]{background:linear-gradient(90deg,#ffd21a var(--p,50%),#33497f var(--p,50%)) center/100% 7px no-repeat!important;border:0!important}
+#opts button{background:#243a75!important;color:#ffffff!important;border:2px solid #8aa6d8!important;opacity:1!important}
+#opts button.fort,#opts .rapide .actif{background:#c70f18!important;color:#ffffff!important}
+#opts #close{background:#ffc400!important;color:#0b0e16!important}
+#opts #stat{background:#2a2118!important;color:#ffffff!important}
+#opts #stat.ok{background:#0d3b28!important}#opts #stat.wait{background:#3d2c08!important}#opts #stat.err{background:#451016!important}
+#opts #test-result,#opts #barre-msg{background:#1c3a94!important;color:#ffffff!important}
+#opts a{color:#ffd21a!important}
+#opts label.inactif,#opts .inactif{opacity:.72!important}
 </style></head><body>
 <div id="stage"><canvas id="view" aria-hidden="true"></canvas>
 <header id="tete"><h1>QUIZ <i>LIVE</i></h1><div id="cagnotte"><i></i><small>Cagnotte</small><b></b><span></span></div><strong id="phase"></strong></header>
@@ -198,7 +228,7 @@ h1,h2,h3,p{margin:0}
 <button id="pause-rapide" aria-label="Pause">⏸ Pause</button><button id="gear">⚙️ Réglages</button>
 
 <section id="opts" hidden>
- <div class="barre"><div class="titre"><h2>Réglages</h2><p id="version">Quiz Live — version 1</p><span id="etat-co">Non connecté</span></div>
+ <div class="barre"><div class="titre"><h2>Réglages</h2><p id="version">Quiz Live — version 2</p><span id="etat-co">Non connecté</span></div>
  <div class="rapide"><button id="q-pause"></button><button id="q-plein"></button><button id="q-son"></button><button id="close">↩ Retour</button></div><p id="barre-msg" role="status" hidden></p></div>
  <div class="carte" id="s-connexion"><h3><button class="tetiere" id="t-connexion" data-ic="lien" aria-expanded="false"><span>Connexion</span><small id="r-connexion"></small></button></h3><div class="corps" inert><div>
  <p id="stat" role="status">Non connecté.</p>
