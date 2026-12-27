@@ -150,6 +150,9 @@ h1,h2,h3,p{margin:0}
 #opts #test-result{position:sticky;top:calc(var(--b,150px) + 4px);z-index:2;padding:10px 12px;border-radius:12px;background:#1c3a94;border:1px solid rgba(168,194,246,.3);font-weight:700;color:#fff}#action-result,#cle-etat{font-weight:700}#opts a{color:var(--j)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#confettis{display:none}}
 
+#voix-liste{display:grid;gap:8px;margin:10px 0}#voix-liste button{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;width:100%}
+#voix-liste button small{font-weight:600;color:#c8d6ff}#voix-liste button.choisie{background:#7a5b00!important;border-color:#ffd21a!important;box-shadow:0 0 0 2px #ffd21a inset}
+#presets-voix button{flex:1 1 30%}#presets-voix button.actif{background:#7a5b00!important;border-color:#ffd21a!important;box-shadow:0 0 0 2px #ffd21a inset}
 #opts h4{margin:20px 0 4px;font:italic 900 20px/1 var(--f);color:var(--j)}
 
 #stage #themes .th{display:flex;align-items:center;flex-wrap:wrap;gap:0 8px}#themes .th .ic{color:var(--c);width:26px;height:26px;margin:0}#themes small{font-size:15px;color:#c8d6ff;font-weight:500}.inactif{opacity:.45}
@@ -233,7 +236,7 @@ body.perf *{animation:none!important;transition:none!important}body.perf #carte,
 <button id="pause-rapide" aria-label="Pause">⏸ Pause</button><button id="gear">⚙️ Réglages</button>
 
 <section id="opts" hidden>
- <div class="barre"><div class="titre"><h2>Réglages</h2><p id="version">Quiz Live — version 4</p><span id="etat-co">Non connecté</span></div>
+ <div class="barre"><div class="titre"><h2>Réglages</h2><p id="version">Quiz Live — version 5</p><span id="etat-co">Non connecté</span></div>
  <div class="rapide"><button id="q-pause"></button><button id="q-plein"></button><button id="q-son"></button><button id="close">↩ Retour</button></div><p id="barre-msg" role="status" hidden></p></div>
  <div class="carte" id="s-connexion"><h3><button class="tetiere" id="t-connexion" data-ic="lien" aria-expanded="false"><span>Connexion</span><small id="r-connexion"></small></button></h3><div class="corps" inert><div>
  <p id="stat" role="status">Non connecté.</p>
@@ -273,8 +276,15 @@ body.perf *{animation:none!important;transition:none!important}body.perf #carte,
  <div class="row"><button id="btn-voix" class="fort">🎙️ Tester la voix et l’image</button></div>
  <p id="voix-etat"></p>
  <label class="case">Voix de Hugo<input type="checkbox" id="o-voice"></label>
+ <h4>Choisir la voix de Hugo</h4>
+ <p>Appuie sur ▶ pour écouter chaque voix française de cet appareil : celle que tu testes devient la voix de Hugo, et ton choix est gardé sur cet appareil. « Automatique » choisit une voix d’homme si l’appareil en propose une.</p>
+ <div id="voix-liste"></div>
+ <p><b>Limite honnête :</b> la voix est la synthèse gratuite de ton iPhone ou de ta tablette, sans service payant. Elle dépend donc de l’appareil et peut rester un peu robotique. Pour une voix plus naturelle, télécharge une voix française « améliorée » dans les réglages de l’appareil (iPhone : Réglages → Accessibilité → Contenu énoncé → Voix → Français ; tablette Android : synthèse vocale Google → installer les données vocales en français), puis reviens ici : elle apparaîtra dans la liste.</p>
+ <h4>Style de voix</h4>
+ <div class="row" id="presets-voix"><button data-preset="grave">🎙️ Homme grave</button><button data-preset="naturel">🙂 Naturel</button><button data-preset="energique">⚡ Énergique</button></div>
  <label>Volume de la voix<input type="range" id="o-volvoice" min="0" max="100" step="5"></label>
-  <label>Vitesse de la voix<input type="range" id="o-ratevoice" min="75" max="110" step="1"></label><p>92 % par défaut : Hugo parle calmement, sans couper ses phrases.</p>
+  <label>Vitesse de la voix<input type="range" id="o-ratevoice" min="75" max="110" step="1"></label>
+ <label>Hauteur de la voix<input type="range" id="o-pitchvoice" min="60" max="120" step="1"></label><p>Style « Naturel » par défaut : hauteur normale, débit calme. Plus la hauteur est basse, plus Hugo sonne grave — trop bas, ça devient robotique.</p>
  <label>Fréquence de parole et d’annonces<select id="o-freq"><option value="calme">Calme</option><option value="normale">Normale</option><option value="bavarde">Bavarde</option></select></label>
  <label class="case">Afficher la case de Hugo<input type="checkbox" id="o-comm"></label>
  <label>Taille de la case<select id="o-commtaille"><option value="petite">Petite</option><option value="moyenne">Moyenne</option></select></label>
@@ -349,7 +359,7 @@ function motsCles(message) {
 const $=s=>document.querySelector(s),TAU=Math.PI*2,clamp=(v,a,b)=>v<a?a:v>b?b:v,lerp=(a,b,t)=>a+(b-a)*t,ease=t=>t*t*(3-2*t);
 const R=Math.random,pick=a=>a[R()*a.length|0],cv=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
 const SERVEUR=false,LOCAL=/^file:|^http:\/\/(localhost|127\.)/.test(location.href); // GitHub Pages statique : Euler direct depuis l'appareil, comme Marco
-const VERSION=4,FONT='"Barlow Condensed","Arial Narrow",sans-serif';
+const VERSION=5,FONT='"Barlow Condensed","Arial Narrow",sans-serif';
 const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),mix=(a,b,t)=>{const A=rgb(a),B=rgb(b);return'#'+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,'0')).join('')};
 const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
 const court=(n,m=15)=>n.length>m?n.slice(0,m-1)+'…':n,milliers=n=>String(n).replace(/\B(?=(\d{3})+$)/g,'\u202f'),melange=a=>{for(let i=a.length;--i>0;){const j=R()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -429,11 +439,11 @@ const BAR={
 };
 const points=(t,T,serie,x2,niv=1)=>Math.round((BAR.base+Math.round(BAR.vitesse*clamp(1-t/T,0,1))+Math.min(BAR.serieMax,Math.max(0,serie-1)*BAR.serie))*(x2?BAR.double:1)*(BAR.mult[niv]||1));
 /* ---------- réglages ---------- */
-const DEF={user:'',key:'',url:'ws://localhost:21213/',demo:true,autoStart:false,dQuestion:18,dRevele:9,nbQ:10,themesOff:'',theme:'',voteTheme:true,eclair:'parfois',progression:'monte',indices:true,follow:true,energie:true,jokers:1,bouclier:true,vol:true,volPts:50,pvDouble:false,pvGel:false,effCadeaux:true,cagnotte:true,palierBonus:'energie',annonces:true,annTaille:'normale',bloques:'neutre',comm:true,commTaille:'petite',sous:true,freq:'normale',voice:true,volVoice:80,rateVoice:92,mute:false,music:true,volMusic:14,volFx:40,ver:VERSION};
+const DEF={user:'',key:'',url:'ws://localhost:21213/',demo:true,autoStart:false,dQuestion:18,dRevele:9,nbQ:10,themesOff:'',theme:'',voteTheme:true,eclair:'parfois',progression:'monte',indices:true,follow:true,energie:true,jokers:1,bouclier:true,vol:true,volPts:50,pvDouble:false,pvGel:false,effCadeaux:true,cagnotte:true,palierBonus:'energie',annonces:true,annTaille:'normale',bloques:'neutre',comm:true,commTaille:'petite',sous:true,freq:'normale',voice:true,volVoice:80,rateVoice:94,pitchVoice:100,voiceId:'',voiceName:'',voicePreset:'naturel',mute:false,music:true,volMusic:14,volFx:40,ver:VERSION};
 const S={...DEF};
 try{const old=JSON.parse(localStorage.getItem('quizlive')||'{}');for(const k in DEF)if(k!='ver'&&typeof old[k]===typeof DEF[k])S[k]=old[k]}catch{}
-for(const[k,a,b]of[['dQuestion',12,30],['dRevele',6,15],['nbQ',5,20],['jokers',0,3],['volPts',10,100],['volVoice',0,100],['rateVoice',75,110],['volMusic',0,100],['volFx',0,100]]){const v=Number(S[k]);S[k]=Number.isFinite(v)?clamp(Math.round(v),a,b):DEF[k]}
-for(const[k,v]of[['commTaille',['petite','moyenne']],['freq',['calme','normale','bavarde']],['eclair',['non','parfois','souvent']],['progression',['monte','melange','facile','dur']],['palierBonus',['energie','double']],['annTaille',['normale','grande']],['theme',['','manga','sport','astro','histoire','cinema','devinette','foot','geo','animaux','musique']],['bloques',['neutre','ignore']]])if(!v.includes(S[k]))S[k]=DEF[k];
+for(const[k,a,b]of[['dQuestion',12,30],['dRevele',6,15],['nbQ',5,20],['jokers',0,3],['volPts',10,100],['volVoice',0,100],['rateVoice',75,110],['pitchVoice',60,120],['volMusic',0,100],['volFx',0,100]]){const v=Number(S[k]);S[k]=Number.isFinite(v)?clamp(Math.round(v),a,b):DEF[k]}
+for(const[k,v]of[['commTaille',['petite','moyenne']],['freq',['calme','normale','bavarde']],['eclair',['non','parfois','souvent']],['progression',['monte','melange','facile','dur']],['palierBonus',['energie','double']],['annTaille',['normale','grande']],['theme',['','manga','sport','astro','histoire','cinema','devinette','foot','geo','animaux','musique']],['bloques',['neutre','ignore']],['voicePreset',['grave','naturel','energique','perso']]])if(!v.includes(S[k]))S[k]=DEF[k];
 if(![5,10,15,20].includes(S.nbQ))S.nbQ=10;
 const save=()=>{try{localStorage.setItem('quizlive',JSON.stringify(S))}catch{}};
 
@@ -4096,7 +4106,7 @@ function parler(){
   try{
    const txt=q.parts[q.part].replace(/[«»]/g,'').replace(/ × /g,' fois ').replace(/km\/s/g,'kilomètres par seconde').replace(/\bkm\b/g,'kilomètres');
    const u=new SpeechSynthesisUtterance(txt);u.lang='fr-FR';if(avecVoix&&vxVoix)u.voice=vxVoix;
-   u.rate=debit;u.pitch=fort?.9:pose?.84:.87;u.volume=S.volVoice/100;
+   u.rate=debit;u.pitch=clamp((S.pitchVoice||100)/100+(fort?.04:pose?-.03:0),.5,1.4);u.volume=S.volVoice/100;
    u.onstart=()=>{if(j==vxJeton&&vxDit==q){q.sim=false;q.partDeb=vt}};
    u.onend=()=>{if(j!=vxJeton||vxDit!=q)return;q.part++;if(q.part<q.parts.length){vxLibre=vt+.12;setTimeout(()=>lance(avecVoix),120)}else finVoix(j)};
    u.onerror=e=>{if(j!=vxJeton||vxDit!=q)return;const err=String(e?.error||'');
@@ -4111,8 +4121,38 @@ function parler(){
 function couper(){vxJeton++;if(vxDit){const v=!vxDit.sim;vxDit=null;vxFin=vt;sousTitre('');if(v)try{synth().cancel()}catch{}vxLibre=vt+.12}}
 function taire(){vxFile=[];couper();baisser(false)}
 function baisser(v){if(duck&&ac)duck.gain.setTargetAtTime(v?.28:1,ac.currentTime,v?.06:.25)} // moteur et musique à 28 % pendant la voix
-function choisirVoix(){try{const v=synth().getVoices().filter(v=>/^fr/i.test(v.lang)),note=v=>(v.localService?8:0)+(/fr.FR/i.test(v.lang)?4:0)+(/premium|enhanced|améliorée|natural/i.test(v.name+v.voiceURI)?6:0)+(/thomas|nicolas|google/i.test(v.name)?4:/audrey|aurélie/i.test(v.name)?2:0)-(/eddy|flo|grand|reed|rocko|sandy|shelley|jacques/i.test(v.name)?5:0);vxVoix=v.sort((a,b)=>note(b)-note(a))[0]||null;etatVoix()}catch{}}
-const etatVoix=()=>{$('#voix-etat').textContent=!synth()?'Ce navigateur n’a pas de voix : Hugo parle en sous-titres.':S.mute?'Silence complet : Hugo continue en sous-titres.':!S.voice||S.volVoice<=0?'Voix coupée : la case et les sous-titres restent.':vxVoix?'Voix utilisée : '+vxVoix.name+'.':'Voix française par défaut de l’appareil.'};
+const PRESETS_VOIX={grave:{pitch:75,rate:88,label:'Homme grave'},naturel:{pitch:100,rate:94,label:'Naturel'},energique:{pitch:108,rate:102,label:'Énergique'}};
+const idVoix=v=>v?(v.voiceURI||v.name+'|'+v.lang):'';
+function voixFrancaises(){try{const vues=new Set();return synth().getVoices().filter(v=>/^fr/i.test(v.lang)).filter(v=>{const k=idVoix(v);if(vues.has(k))return false;vues.add(k);return true})}catch{return[]}}
+function noteVoix(v){const n=(v.name+' '+v.voiceURI).toLowerCase();let s=0;
+ if(v.localService)s+=8; if(/fr[-_]fr/i.test(v.lang))s+=4;
+ if(/premium|enhanced|améliorée|ameliorée|natural|neural/.test(n))s+=10;
+ if(/thomas|nicolas|paul|henri|pierre|Muse|antoine|mathieu|guillaume|male|homme/.test(n))s+=9;
+ if(/google français|google francais/.test(n))s+=3;
+ if(/audrey|aurélie|aurelie|amélie|amelie|marie|julie|hortense|denise|éloise|eloise|virginie|female|femme/.test(n))s-=9;
+ if(/eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|jacques|bells|bubbles|cellos|organ|trinoids|whisper|zarvox|boing|bad news|good news/.test(n))s-=12;
+ return s}
+function choisirVoix(){try{const v=voixFrancaises().sort((a,b)=>noteVoix(b)-noteVoix(a));
+ vxVoix=(S.voiceId&&v.find(x=>idVoix(x)==S.voiceId))||v[0]||null;
+ if(S.voiceId&&!v.some(x=>idVoix(x)==S.voiceId)){/* voix choisie absente sur cet appareil : on garde le choix, repli auto */}
+ renderVoixListe(v);etatVoix()}catch{}}
+function renderVoixListe(v){const z=$('#voix-liste');if(!z)return;v=v||voixFrancaises().sort((a,b)=>noteVoix(b)-noteVoix(a));
+ const mk=(label,sub,choisie,fn)=>{const b=el('button',choisie?'choisie':'');b.type='button';const t=el('span','',label);if(sub)t.append(el('small','',' '+sub));b.append(t,el('span','','▶ Tester'));b.onclick=fn;return b};
+ const items=[mk('🤖 Automatique','homme si dispo',!S.voiceId,()=>{S.voiceId='';S.voiceName='';save();choisirVoix();parlerEchantillon(vxVoix)})];
+ if(!v.length)items.push(el('p','','Aucune voix française listée par cet appareil pour le moment : Hugo utilisera la voix par défaut. Touche l’écran, puis rouvre les Réglages.'));
+ for(const x of v)items.push(mk(x.name,x.lang+(x.localService?' · sur l’appareil':''),S.voiceId==idVoix(x),()=>{S.voiceId=idVoix(x);S.voiceName=x.name;save();choisirVoix();parlerEchantillon(x)}));
+ z.replaceChildren(...items);
+ document.querySelectorAll('#presets-voix button').forEach(b=>b.classList.toggle('actif',b.dataset.preset==S.voicePreset))}
+function parlerEchantillon(v){audio();reveilVoix();taire();const t='Bonjour le live, ici Hugo ! Tapez A, B, C ou D, et que le meilleur gagne !';sousTitre(t);
+ if(!synth()){$('#voix-etat').textContent='⚠️ Ce navigateur n’a pas de voix : Hugo parle en sous-titres.';return}
+ try{synth().cancel();const u=new SpeechSynthesisUtterance(t);u.lang=v?.lang||'fr-FR';if(v)u.voice=v;
+ u.rate=clamp((S.rateVoice||94)/100,.75,1.1);u.pitch=clamp((S.pitchVoice||100)/100,.5,1.4);u.volume=1;
+ u.onstart=()=>{$('#voix-etat').textContent='🔊 Hugo parle'+(v?' avec la voix '+v.name:'')+'…'};
+ u.onend=()=>{sousTitre('');etatVoix()};
+ u.onerror=e=>{if(!/interrupted|canceled|cancelled/.test(String(e?.error||'')))$('#voix-etat').textContent='⚠️ Voix refusée par l’appareil : vérifie le bouton silence et réessaie.'};
+ synth().resume?.();synth().speak(u)}catch(e){$('#voix-etat').textContent='⚠️ Voix impossible : '+e.message}}
+const etatVoix=()=>{const e=$('#voix-etat');if(!e)return;const style=PRESETS_VOIX[S.voicePreset]?.label||'Personnalisé';
+ e.textContent=!synth()?'Ce navigateur n’a pas de voix : Hugo parle en sous-titres.':S.mute?'Silence complet : Hugo continue en sous-titres.':!S.voice||S.volVoice<=0?'Voix coupée : la case et les sous-titres restent.':'Voix utilisée : '+(vxVoix?((S.voiceId?'':'automatique — ')+vxVoix.name):'française par défaut de l’appareil')+' · style '+style+' · vitesse '+(S.rateVoice||94)+' % · hauteur '+(S.pitchVoice||100)+' %.'};
 try{synth().onvoiceschanged=choisirVoix}catch{}
 // iPhone n'autorise la voix qu'après un premier essai lancé par un toucher.
 function reveilVoix(){if(vxPret)return;vxPret=true;choisirVoix()}
@@ -4248,7 +4288,7 @@ const FAKE=['lila.quiz','toto_malin','max_cerveau','nono7','la_curieuse','zed.qu
 function demo(dt){if(!demoOk())return;demoT-=dt;if(demoT>0)return;demoT=.5+R()*1.1;const n=pick(FAKE),i='demo:'+n;if(phase=='question'){if(!reps.has(i))chat(i,n,R()<.52?'abcd'[question.bonne]:pick([...'abcd']),'',1);else like(i,n,'',5+R()*12|0)}else if(phase=='vote')chat(i,n,String(1+(R()*6|0)),'',1);const p=people.get(i);if(p)p.demo=true}
 
 /* ---------- commandes de l’hôte ---------- */
-const F={user:'#o-user',key:'#o-key',url:'#o-url',demo:'#o-demo',autoStart:'#o-autostart',dQuestion:'#o-dquestion',dRevele:'#o-drevele',nbQ:'#o-nbq',theme:'#o-theme',voteTheme:'#o-votetheme',eclair:'#o-eclair',progression:'#o-progression',indices:'#o-indices',follow:'#o-follow',energie:'#o-energie',jokers:'#o-jokers',bouclier:'#o-bouclier',vol:'#o-vol',volPts:'#o-volpts',pvDouble:'#o-pvdouble',pvGel:'#o-pvgel',effCadeaux:'#o-cadeaux',cagnotte:'#o-cagnotte',palierBonus:'#o-palier',annonces:'#o-annonces',annTaille:'#o-anntaille',bloques:'#o-bloques',comm:'#o-comm',commTaille:'#o-commtaille',sous:'#o-sous',freq:'#o-freq',voice:'#o-voice',volVoice:'#o-volvoice',rateVoice:'#o-ratevoice',mute:'#o-mute',music:'#o-music',volMusic:'#o-volmusic',volFx:'#o-volfx'};
+const F={user:'#o-user',key:'#o-key',url:'#o-url',demo:'#o-demo',autoStart:'#o-autostart',dQuestion:'#o-dquestion',dRevele:'#o-drevele',nbQ:'#o-nbq',theme:'#o-theme',voteTheme:'#o-votetheme',eclair:'#o-eclair',progression:'#o-progression',indices:'#o-indices',follow:'#o-follow',energie:'#o-energie',jokers:'#o-jokers',bouclier:'#o-bouclier',vol:'#o-vol',volPts:'#o-volpts',pvDouble:'#o-pvdouble',pvGel:'#o-pvgel',effCadeaux:'#o-cadeaux',cagnotte:'#o-cagnotte',palierBonus:'#o-palier',annonces:'#o-annonces',annTaille:'#o-anntaille',bloques:'#o-bloques',comm:'#o-comm',commTaille:'#o-commtaille',sous:'#o-sous',freq:'#o-freq',voice:'#o-voice',volVoice:'#o-volvoice',rateVoice:'#o-ratevoice',pitchVoice:'#o-pitchvoice',mute:'#o-mute',music:'#o-music',volMusic:'#o-volmusic',volFx:'#o-volfx'};
 const nombres=new Set(['nbQ']),DEPEND={sous:'comm',commTaille:'comm',jokers:'energie',bouclier:'energie',vol:'energie',volPts:'energie',pvDouble:'energie',pvGel:'energie',effCadeaux:'energie',palierBonus:'cagnotte',annTaille:'annonces'};
 const majOptions=()=>{for(const k in DEPEND)$(F[k]).closest('label').classList.toggle('inactif',!S[DEPEND[k]]);$(F.voteTheme).closest('label').classList.toggle('inactif',!!S.theme);$('#themes').classList.toggle('inactif',!!S.theme);renderThemes();resumes();renderComplet()};
 for(const k in F){const e=$(F[k]);if(e.type=='checkbox')e.checked=S[k];else e.value=S[k];
@@ -4256,12 +4296,13 @@ for(const k in F){const e=$(F[k]);if(e.type=='checkbox')e.checked=S[k];else e.va
   if(e.type=='checkbox')S[k]=e.checked;else if(e.type=='number'||e.type=='range'){const v=Math.round(+e.value);S[k]=clamp(e.value===''||!Number.isFinite(v)?DEF[k]:v,+e.min,+e.max);e.value=S[k]}
   else S[k]=k=='user'?(e.value=e.value.trim().replace(/^@/,'')):k=='key'?(e.value=e.value.trim()):nombres.has(k)?+e.value:e.value;save();
   if(/mute|music|vol|voice/i.test(k)){if(!voixOn()&&vxDit&&!vxDit.sim)couper();audio();applyVolumes();etatSon();etatVoix()}if(/^comm|sous/.test(k))majComm();if(k=='user'||k=='key'){manualOff=false;reconnect()}if(k=='demo'&&!demoOk())purgeDemo();if(k=='theme')themeManche='';if(k=='autoStart'){majLancer();majConsigne();if(phase=='accueil')phT=0}if(k=='annTaille')majComm();if(question)majClassement();majOptions();hud();barre()})}
-for(const k of['volMusic','volFx','volVoice','rateVoice'])$(F[k]).addEventListener('input',e=>{S[k]=+e.target.value;save();audio();applyVolumes();etatVoix()});
-const opts=v=>{$('#opts').hidden=!v;if(v){majOptions();barre();$('#opts').style.setProperty('--b',$('.barre').offsetHeight+'px')}else first=true};
+for(const k of['volMusic','volFx','volVoice','rateVoice','pitchVoice'])$(F[k]).addEventListener('input',e=>{S[k]=+e.target.value;if(k=='rateVoice'||k=='pitchVoice'){S.voicePreset='perso';document.querySelectorAll('#presets-voix button').forEach(b=>b.classList.remove('actif'))}save();audio();applyVolumes();etatVoix()});
+const opts=v=>{$('#opts').hidden=!v;if(v){choisirVoix();majOptions();barre();$('#opts').style.setProperty('--b',$('.barre').offsetHeight+'px')}else first=true};
 $('#lancer').onclick=()=>lancerPartie();$('#gear').onclick=()=>opts(true);$('#close').onclick=()=>opts(false);
 // Passe à la suite : utile hors live, ou si une phase traîne.
 const suitePhase=()=>{if(pause)reprendre();const p=phase=='annonce'?'question':phase=='question'?'revele':phase=='revele'?(numQ>=S.nbQ?'podium':'annonce'):apres(phase);setPhase(p);return'✅ Phase suivante : '+{accueil:'accueil',annonce:'annonce de la question',question:'question',revele:'révélation',podium:'podium',general:'classement général',vote:'vote du thème'}[p]+'.'};
-$('#btn-suite').onclick=()=>testResult(suitePhase());$('#btn-voix').onclick=()=>{$('#voix-etat').textContent=TESTS.voix()};
+$('#btn-suite').onclick=()=>testResult(suitePhase());document.querySelectorAll('#presets-voix button').forEach(b=>b.onclick=()=>{const pr=PRESETS_VOIX[b.dataset.preset];if(!pr)return;S.voicePreset=b.dataset.preset;S.pitchVoice=pr.pitch;S.rateVoice=pr.rate;save();$('#o-pitchvoice').value=pr.pitch;$('#o-ratevoice').value=pr.rate;document.querySelectorAll('#presets-voix button').forEach(x=>x.classList.toggle('actif',x==b));etatVoix();parlerEchantillon(vxVoix)});
+$('#btn-voix').onclick=()=>{$('#voix-etat').textContent=TESTS.voix()};
 $('#btn-connect').onclick=()=>{S.user=$('#o-user').value.trim().replace(/^@/,'');$('#o-user').value=S.user;S.key=$('#o-key').value.trim();save();manualOff=false;reDelay=4000;reconnect()};
 $('#btn-disconnect').onclick=()=>{manualOff=true;dejaRelie=false;clearTimeout(reT);const o=ws;ws=null;setLinked(false);o?.close();status('Déconnecté. Appuie sur Connecter pour relier le chat.','disconnected')};
 $('#btn-clear-key').onclick=()=>{S.key='';$('#o-key').value='';save();$('#cle-etat').textContent='✅ Clé effacée de cet appareil.';if(S.user&&!manualOff)reconnect()};
@@ -4316,7 +4357,7 @@ const TESTS={
  banque(){const T2=Object.entries(SITUATIONS).map(([k,L])=>[k,L.reduce((a,g)=>a+PH[g].length,0)]),n=T2.reduce((a,b)=>a+b[1],0),tout=Object.values(PH).flat(),d=tout.length-new Set(tout).size;let rep=0,av='';for(const g in PH)if(PH[g].length>1)for(let i=0;i<PH[g].length*3;i++){const p=phrase(g);if(p==av)rep++;av=p}return(d||rep?'⚠️':'✅')+' Banque : '+QUESTIONS.length+' questions ('+THEMES.map(c=>CATS[c][0]+' '+PARTH[c].length).join(', ')+'). '+n+' phrases dans '+T2.length+' situations, '+Math.min(...T2.map(x=>x[1]))+' au minimum, '+d+' doublon, '+rep+' répétition immédiate.'},
  plein(){pleinEcran();return plein()?'Sortie du plein écran demandée.':'Plein écran demandé : regarde le message sous la barre si le navigateur refuse.'},
  sections(){const L=[...document.querySelectorAll('.carte')].map(s=>s.id.slice(2)),ko=L.filter(n=>{section(n,true);return document.querySelectorAll('.carte.ouvert').length!=1||!$('#s-'+n).classList.contains('ouvert')});section('tests',true);return ko.length?'⚠️ Sections : '+ko.join(', '):'✅ Sections : '+L.length+' ouvertes tour à tour, une seule à la fois.'},
- voix(){audio();reveilVoix();taire();S.voice=true;S.mute=false;if(S.volVoice<80)S.volVoice=100;save();for(const k of['voice','mute','volVoice']){const e=$(F[k]);if(e.type=='checkbox')e.checked=S[k];else e.value=S[k]}choisirVoix();testing=true;vxLibre=vt;dire('test',{},6);testing=false;if(vxDit)vxDit.sim=true;const t=vxDit?.t||'Bonjour le live, ici Hugo, vous m’entendez ?';sousTitre(t);if(!synth())return'⚠️ Ce navigateur n’a pas de voix : Hugo parle en sous-titres.';try{synth().cancel();const parle=(avecVoix)=>{const u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';if(avecVoix&&vxVoix)u.voice=vxVoix;u.rate=clamp((S.rateVoice||92)/100,.75,1.1);u.pitch=.88;u.volume=1;u.onstart=()=>{$('#voix-etat').textContent='🔊 Hugo parle : « '+t+' »'};u.onend=()=>{sousTitre('');$('#voix-etat').textContent='✅ Voix terminée. Si tu n’as rien entendu, vérifie le bouton silence de l’iPhone et le volume.'};u.onerror=e=>{if(avecVoix&&vxVoix){vxVoix=null;parle(false)}else $('#voix-etat').textContent='⚠️ Voix refusée par l’appareil ('+(e.error||'erreur')+') : vérifie le bouton silence et réessaie.'};synth().speak(u)};parle(true)}catch(e){return'⚠️ Voix impossible : '+e.message}return'🔊 Test lancé : Hugo dit « '+t+' » Volume 100 %'+(vxVoix?', voix '+vxVoix.name:'')+'.'},
+ voix(){audio();reveilVoix();taire();S.voice=true;S.mute=false;if(S.volVoice<80)S.volVoice=100;save();for(const k of['voice','mute','volVoice']){const e=$(F[k]);if(e.type=='checkbox')e.checked=S[k];else e.value=S[k]}choisirVoix();testing=true;vxLibre=vt;dire('test',{},6);testing=false;if(vxDit)vxDit.sim=true;const t=vxDit?.t||'Bonjour le live, ici Hugo, vous m’entendez ?';sousTitre(t);if(!synth())return'⚠️ Ce navigateur n’a pas de voix : Hugo parle en sous-titres.';try{synth().cancel();const parle=(avecVoix)=>{const u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';if(avecVoix&&vxVoix)u.voice=vxVoix;u.rate=clamp((S.rateVoice||94)/100,.75,1.1);u.pitch=clamp((S.pitchVoice||100)/100,.5,1.4);u.volume=1;u.onstart=()=>{$('#voix-etat').textContent='🔊 Hugo parle : « '+t+' »'};u.onend=()=>{sousTitre('');$('#voix-etat').textContent='✅ Voix terminée. Si tu n’as rien entendu, vérifie le bouton silence de l’iPhone et le volume.'};u.onerror=e=>{if(avecVoix&&vxVoix){vxVoix=null;parle(false)}else $('#voix-etat').textContent='⚠️ Voix refusée par l’appareil ('+(e.error||'erreur')+') : vérifie le bouton silence et réessaie.'};synth().speak(u)};parle(true)}catch(e){return'⚠️ Voix impossible : '+e.message}return'🔊 Test lancé : Hugo dit « '+t+' » Volume 100 %'+(vxVoix?', voix '+vxVoix.name:'')+'.'},
  affichage(){const c0=S.comm,s0=S.sous,t0=S.commTaille,ko=[],cache=$('#opts').hidden;S.comm=S.sous=true;$('#opts').hidden=true;const LQ=QUESTIONS.slice().sort((a,b)=>b.q.length-a.q.length)[0],LR=QUESTIONS.filter(q=>q.faux).sort((a,b)=>Math.max(...[b.bon,...b.faux].map(x=>x.length))-Math.max(...[a.bon,...a.faux].map(x=>x.length)))[0],lg='pseudo_de_24_caracteres_',G=[['accueil',()=>{poser({neuf:1});setPhase('accueil')}],['question longue',()=>{poser({neuf:1,q:{q:LQ.q}});for(let i=0;i<9;i++)testChat(lg+String.fromCharCode(97+i),'abcd'[i%4]);testLike(lg+'a',40)}],['réponses longues',()=>{poser({q:{q:LR.q,choix:[LR.bon,...LR.faux],bonne:0,exp:QUESTIONS.slice().sort((a,b)=>b.exp.length-a.exp.length)[0].exp}});for(let i=0;i<9;i++)testChat(lg+String.fromCharCode(97+i),'abcd'[i%4])}],['révélation',()=>finir()],['plus rapides',()=>{phT=4;consK='';consigneTick()}],['podium',()=>{numQ=S.nbQ;setPhase('podium')}],['général',()=>{TESTS.general()}],['vote',()=>{setPhase('vote');testChat(ID,'3')}],['pause',()=>{poser();setPause(true)}]];
   for(const ta of['petite','moyenne']){S.commTaille=ta;majComm();for(const[n,f]of G){f();$('#alerte').hidden=true;hud();sousTitre('Phrase de contrôle assez longue pour occuper les deux lignes du sous-titre de Hugo, sans jamais déborder de la case !');const L=controle();if(L.length)ko.push(n+' ('+ta+') : '+[...new Set(L)].join(', '));if(pause)reprendre()}}
   $('#opts').hidden=cache;S.comm=c0;S.sous=s0;S.commTaille=t0;majComm();sousTitre('');setPhase('accueil');return ko.length?'⚠️ Affichage à revoir : '+ko.join(' ; '):'✅ Affichage : 9 écrans contrôlés avec les textes les plus longs, en deux tailles : rien n’est recouvert ni coupé.'},
