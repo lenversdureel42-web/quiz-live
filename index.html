@@ -68,6 +68,8 @@ h1,h2,h3,p{margin:0}
 #champions{margin:1.4cqw 6cqw 0;line-height:1.1}#champions h3{font:italic 900 4cqw/1.1 var(--f);color:var(--j)}#champions p{display:flex;align-items:center;font-size:3.7cqw;font-weight:700;margin-top:.5cqw}#champions em{margin-left:auto;font-style:normal;color:#c8d6ff;font-size:3.6cqw}#champions .ic{color:var(--j)}#ecranIn:has(#champions p+p) .reg{display:none}#champions .vide{justify-content:center;color:#d6e2ff;font-weight:600}.reg{display:none;position:absolute;left:0;right:0;bottom:15.2cqw;text-align:center;font-size:3.1cqw;font-weight:600;color:#c8d6ff;line-height:1.1}
 #lancer{position:absolute;left:6cqw;right:6cqw;bottom:2cqw;height:11cqw;border:3px solid #fff3b0;border-radius:2.4cqw;background:linear-gradient(180deg,#ffe15c,#ffc400);color:#0b0e16;font:italic 900 6.8cqw/1 var(--f);box-shadow:0 1.2cqw 3cqw rgba(0,0,0,.55);cursor:pointer;-webkit-appearance:none;appearance:none;touch-action:manipulation}
 #lancer:active{transform:scale(.98)}
+/* avatars joueurs : photo Euler ou initiales colorées */
+.ava{position:relative;display:inline-grid;place-items:center;flex:none;width:3.3cqw;height:3.3cqw;border-radius:50%;overflow:hidden;color:#fff;font:900 1.7cqw/1 var(--f);text-transform:uppercase;box-shadow:inset 0 0 0 .25cqw rgba(255,255,255,.55)}.ava img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.ava.grand{width:8.6cqw;height:8.6cqw;font-size:3.6cqw}.ava.podium{width:9.5cqw;height:9.5cqw;font-size:4cqw;margin:.2cqw auto}.ava.petit{width:2.7cqw;height:2.7cqw;font-size:1.35cqw}.rp .ava{width:2.3cqw;height:2.3cqw;font-size:1.15cqw;vertical-align:-.6cqw;margin-right:.35cqw}#top .ava,#der .ava{width:2.95cqw;height:2.95cqw}#gen .ava{width:2.45cqw;height:2.45cqw;font-size:1.2cqw}#alerte em .ava{width:9.2cqw;height:9.2cqw;font-size:3.8cqw}#roi .ava{margin-right:.7cqw}#champions .ava{margin-right:.8cqw}
 /* ---------- podium ---------- */
 #stage>section h2{white-space:nowrap}#podium h2{font-size:6.2cqw!important;padding-top:1cqw!important}#podium h2,#general h2,#vote h2{padding:1.4cqw 0 0;text-align:center;font:italic 900 7.4cqw/1 var(--f);color:var(--j)}#podN,#voteN{text-align:center;font-size:3.6cqw;font-weight:600;line-height:1.2;color:#d6e2ff}
 .marches{display:grid;grid-template-columns:repeat(3,1fr);align-items:end;gap:.8cqw;height:28.6cqw;margin:0 1.4cqw}.marche{position:relative;display:grid;justify-items:center;align-content:start;gap:.2cqw;line-height:1.05;padding-top:.9cqw;border-radius:1.4cqw 1.4cqw 0 0;background:linear-gradient(180deg,var(--c),color-mix(in srgb,var(--c) 40%,#0a1546));color:#070d2e;text-align:center}.m0{--c:#ffd84a;height:28.4cqw}.m1{--c:#cfe0f5;height:26.2cqw}.m2{--c:#f0a868;height:24.8cqw}
@@ -77,13 +79,13 @@ h1,h2,h3,p{margin:0}
 /* ---------- classement général ---------- */
 #general h2{font-size:5.4cqw;padding-top:1cqw}#general h2 small{font:600 3.2cqw/1 var(--f);color:#d6e2ff;margin-left:1cqw}.gz{position:absolute;left:1cqw;right:1cqw;top:7.2cqw;bottom:.6cqw;overflow:hidden}
 /* ---------- vote du thème ---------- */
-#voteT{display:grid;grid-template-columns:1fr 1fr;gap:.8cqw;margin:1cqw 1.6cqw 0}#voteT>div{position:relative;height:8.4cqw;border-radius:1.6cqw;overflow:hidden;background:color-mix(in srgb,var(--c) 28%,#0a1240);border:.5cqw solid var(--c);line-height:1}#voteT i{position:absolute;inset:0;transform-origin:0 50%;background:color-mix(in srgb,var(--c) 80%,#0a1240);transition:transform .3s}#voteT b{position:absolute;left:0;top:0;bottom:0;width:8.6cqw;display:grid;place-items:center;background:#fff;color:#0c1a4c;font:italic 900 6.4cqw/1 var(--f)}#voteT .ic{position:absolute;left:10.2cqw;bottom:.5cqw;width:3.8cqw;height:3.8cqw;color:#fff;margin:0}#voteT strong{position:absolute;left:10.2cqw;top:.9cqw;font:italic 900 4.4cqw/1 var(--f);text-shadow:0 .2cqw .8cqw rgba(0,8,50,.8)}#voteT em{position:absolute;right:1.4cqw;bottom:.5cqw;font:italic 900 4.8cqw/1 var(--f);text-shadow:0 .2cqw .8cqw rgba(0,8,50,.8)}#voteT .off{opacity:.35}
+#voteT{display:grid;grid-template-columns:1fr 1fr;gap:.8cqw;margin:1cqw 1.6cqw 0}#voteT>div{position:relative;height:7.35cqw;border-radius:1.6cqw;overflow:hidden;background:color-mix(in srgb,var(--c) 28%,#0a1240);border:.5cqw solid var(--c);line-height:1}#voteT i{position:absolute;inset:0;transform-origin:0 50%;background:color-mix(in srgb,var(--c) 80%,#0a1240);transition:transform .3s}#voteT b{position:absolute;left:0;top:0;bottom:0;width:8.6cqw;display:grid;place-items:center;background:#fff;color:#0c1a4c;font:italic 900 6.4cqw/1 var(--f)}#voteT .ic{position:absolute;left:9.6cqw;top:50%;transform:translateY(-50%);width:3.6cqw;height:3.6cqw;color:#fff;margin:0}#voteT strong{position:absolute;left:13.8cqw;top:50%;transform:translateY(-50%);font:italic 900 4.4cqw/1 var(--f);text-shadow:0 .2cqw .8cqw rgba(0,8,50,.8)}#voteT em{position:absolute;right:1.4cqw;bottom:.5cqw;font:italic 900 4.8cqw/1 var(--f);text-shadow:0 .2cqw .8cqw rgba(0,8,50,.8)}#voteT .off{opacity:.35}
 /* ---------- classement compact ---------- */
 #classement{position:absolute;left:calc(var(--cw) + 2.8cqw);right:1.8cqw;top:var(--ct);height:26.9cqw;border-radius:1.6cqw;overflow:hidden;background:var(--verre);border:1px solid var(--bord)}[data-comm=non] #classement{left:1.8cqw}
 #classement header{display:flex;align-items:center;justify-content:space-between;gap:1cqw;height:4.4cqw;padding:0 1.2cqw;background:rgba(3,8,36,.55);font-size:3.1cqw;line-height:1;white-space:nowrap}#topT{font:italic 900 3.6cqw/1 var(--f);color:var(--j)}#roi{display:flex;align-items:center;font-weight:700;overflow:hidden;text-overflow:ellipsis}#roi[hidden]{display:none}#roi .ic,#gen .ic,#top .ic,#der .ic{color:var(--j);margin-right:.25em}
-#top p,#der p,#gen p{display:grid;grid-template-columns:4.4cqw 2.4cqw auto minmax(0,1fr) 7cqw auto auto;align-items:center;gap:.9cqw;height:3.55cqw;padding:0 1.2cqw 0 .6cqw;font-size:3.35cqw;font-weight:700;line-height:1;white-space:nowrap}#top p:nth-child(even),#gen p:nth-child(even){background:rgba(255,255,255,.07)}#top b,#der b,#gen b{text-align:right;font-style:italic;font-weight:900;color:#bcd0ff}#top .un,#gen .un{color:#ffe487}:is(#top,#der,#gen) i{font-style:normal;font-size:2.3cqw;color:#8ea6e8}:is(#top,#der,#gen) .haut{color:#7dffa4}:is(#top,#der,#gen) .bas{color:#ff9aa8}:is(#top,#der,#gen) small{display:flex;align-items:center;overflow:hidden;font-size:2.8cqw;font-weight:600;color:#c8d6ff}:is(#top,#der,#gen) small .ic-flamme{color:#ff9d5c}:is(#top,#der,#gen) small .ic-bouclier{color:#8dffb0}
+#top p,#der p,#gen p{display:grid;grid-template-columns:4.2cqw 2.2cqw 3cqw auto minmax(0,1fr) 5.5cqw auto auto;align-items:center;gap:.65cqw;height:3.55cqw;padding:0 1cqw 0 .5cqw;font-size:3.15cqw;font-weight:700;line-height:1;white-space:nowrap}#top p:nth-child(even),#gen p:nth-child(even){background:rgba(255,255,255,.07)}#top b,#der b,#gen b{text-align:right;font-style:italic;font-weight:900;color:#bcd0ff}#top .un,#gen .un{color:#ffe487}:is(#top,#der,#gen) i{font-style:normal;font-size:2.3cqw;color:#8ea6e8}:is(#top,#der,#gen) .haut{color:#7dffa4}:is(#top,#der,#gen) .bas{color:#ff9aa8}:is(#top,#der,#gen) small{display:flex;align-items:center;overflow:hidden;font-size:2.8cqw;font-weight:600;color:#c8d6ff}:is(#top,#der,#gen) small .ic-flamme{color:#ff9d5c}:is(#top,#der,#gen) small .ic-bouclier{color:#8dffb0}
 :is(#top,#der,#gen) u{height:1.5cqw;border-radius:1cqw;background:linear-gradient(90deg,#35c8ff calc(var(--e)*100%),rgba(255,255,255,.2) 0)}:is(#top,#der,#gen) u.pret{background:linear-gradient(90deg,#5dffa0 calc(var(--e)*100%),rgba(255,255,255,.3) 0);box-shadow:0 0 1.2cqw #5dffa0}:is(#top,#gen) p.vide{grid-template-columns:1fr;text-align:center;padding:0 3cqw}:is(#top,#der,#gen) q{quotes:none;font-size:2.7cqw;font-weight:600;color:#9fb6f2}[data-phase=revele] :is(#top,#der) q{color:#7dffa4;font-weight:800;font-size:3.1cqw}:is(#top,#der,#gen) em{font-style:normal;font-variant-numeric:tabular-nums;font-weight:900}
-#der{position:absolute;left:0;right:0;bottom:.2cqw;border-top:1px solid rgba(255,255,255,.25)}#der:empty{display:none}#gen p{height:2.72cqw;font-size:2.75cqw;grid-template-columns:4.4cqw 2.2cqw auto minmax(0,1fr) 9cqw auto auto}#gen small{font-size:2.4cqw}#gen i{font-size:2cqw}#gen q{display:none}#top .vide,#gen .vide{display:grid;place-items:center;height:14cqw;font-size:4cqw;white-space:normal;background:none!important}
+#der{position:absolute;left:0;right:0;bottom:.2cqw;border-top:1px solid rgba(255,255,255,.25)}#der:empty{display:none}#gen p{height:2.72cqw;font-size:2.75cqw;grid-template-columns:4.4cqw 2.2cqw 2.7cqw auto minmax(0,1fr) 9cqw auto auto}#gen small{font-size:2.4cqw}#gen i{font-size:2cqw}#gen q{display:none}#top .vide,#gen .vide{display:grid;place-items:center;height:14cqw;font-size:4cqw;white-space:normal;background:none!important}
 #info{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:1.2cqw;height:4.4cqw;padding:0 1.2cqw;background:#ffd21a;color:#0c1a4c;font-size:3.4cqw;font-weight:700;line-height:1;white-space:nowrap;animation:monte .2s}#info[hidden]{display:none}#info b{font-weight:900}
 /* ---------- Léo : case façon incrustation TV, sous-titre à côté ----------
    En course : sous le classement, au-dessus de la zone du chat TikTok. En grille : à la place libérée à gauche des règles. Au podium : au-dessus de la 3e marche. */
@@ -225,7 +227,7 @@ body.perf *{animation:none!important;transition:none!important}body.perf #carte,
 <section id="reponses"><div class="rep" id="rep0"><i></i><b>A</b><div><strong></strong><small></small></div><footer><em class="pc"></em><span class="nb"></span></footer></div><div class="rep" id="rep1"><i></i><b>B</b><div><strong></strong><small></small></div><footer><em class="pc"></em><span class="nb"></span></footer></div><div class="rep" id="rep2"><i></i><b>C</b><div><strong></strong><small></small></div><footer><em class="pc"></em><span class="nb"></span></footer></div><div class="rep" id="rep3"><i></i><b>D</b><div><strong></strong><small></small></div><footer><em class="pc"></em><span class="nb"></span></footer></div></section>
 
 <section id="ecranA"><div id="ecranIn"><h2>QUIZ <i>LIVE</i></h2><ol><li><b>1</b>Lis la question</li><li><b>2</b>Tape A, B, C ou D</li><li><b>3</b>Marque des points</li></ol><div id="themesA"></div><div id="champions"></div><button id="lancer" type="button">▶ Lancer la partie</button><p class="reg">Bonne réponse 100 · rapidité +50 · série +50 · énergie = joker, bouclier, vol</p></div></section>
-<section id="podium"><h2>PODIUM</h2><p id="podN"></p><div class="marches"><div class="marche m1" id="pod1"><strong></strong><em></em><small></small><q></q><b>2</b></div><div class="marche m0" id="pod0"><strong></strong><em></em><small></small><q></q><b>1</b></div><div class="marche m2" id="pod2"><strong></strong><em></em><small></small><q></q><b>3</b></div></div><div id="suitePod"></div><p class="lig" id="podE"></p><p class="lig" id="podS"></p></section>
+<section id="podium"><h2>PODIUM</h2><p id="podN"></p><div class="marches"><div class="marche m1" id="pod1"><div class="podAva"></div><strong></strong><em></em><small></small><q></q><b>2</b></div><div class="marche m0" id="pod0"><div class="podAva"></div><strong></strong><em></em><small></small><q></q><b>1</b></div><div class="marche m2" id="pod2"><div class="podAva"></div><strong></strong><em></em><small></small><q></q><b>3</b></div></div><div id="suitePod"></div><p class="lig" id="podE"></p><p class="lig" id="podS"></p></section>
 <section id="general"><h2>CLASSEMENT GÉNÉRAL <small id="genN"></small></h2><div class="gz"><div id="gen"></div></div></section>
 <section id="vote"><h2>QUEL THÈME ENSUITE ?</h2><p id="voteN"></p><div id="voteT"></div></section>
 <div id="consigne"><span id="consigneT"></span></div>
@@ -236,7 +238,7 @@ body.perf *{animation:none!important;transition:none!important}body.perf #carte,
 <button id="pause-rapide" aria-label="Pause">⏸ Pause</button><button id="gear">⚙️ Réglages</button>
 
 <section id="opts" hidden>
- <div class="barre"><div class="titre"><h2>Réglages</h2><p id="version">Quiz Live — version 5</p><span id="etat-co">Non connecté</span></div>
+ <div class="barre"><div class="titre"><h2>Réglages</h2><p id="version">Quiz Live — version 7</p><span id="etat-co">Non connecté</span></div>
  <div class="rapide"><button id="q-pause"></button><button id="q-plein"></button><button id="q-son"></button><button id="close">↩ Retour</button></div><p id="barre-msg" role="status" hidden></p></div>
  <div class="carte" id="s-connexion"><h3><button class="tetiere" id="t-connexion" data-ic="lien" aria-expanded="false"><span>Connexion</span><small id="r-connexion"></small></button></h3><div class="corps" inert><div>
  <p id="stat" role="status">Non connecté.</p>
@@ -251,12 +253,12 @@ body.perf *{animation:none!important;transition:none!important}body.perf #carte,
  <div class="carte" id="s-jeu"><h3><button class="tetiere" id="t-jeu" data-ic="drapeau" aria-expanded="false"><span>Jeu</span><small id="r-jeu"></small></button></h3><div class="corps" inert><div>
  <div class="row"><button id="btn-suite" class="fort">▶ Phase suivante</button></div><p id="action-result" role="status"></p>
  <h4>Lancement</h4><label class="case">Démarrage automatique des manches<input type="checkbox" id="o-autostart"></label><p>Coupé : la partie attend ton appui sur « Lancer la partie ». Activé : les manches repartent toutes seules après le podium.</p><h4>Questions</h4>
- <label>Temps pour répondre, 12 à 30 s<input type="number" id="o-dquestion" min="12" max="30" inputmode="numeric"></label><label>Révélation, 6 à 15 s<input type="number" id="o-drevele" min="6" max="15" inputmode="numeric"></label>
+ <label>Temps pour répondre, 12 à 30 s (21 s par défaut)<input type="number" id="o-dquestion" min="12" max="30" inputmode="numeric"></label><label>Révélation, 6 à 15 s<input type="number" id="o-drevele" min="6" max="15" inputmode="numeric"></label>
  <label>Questions par manche<select id="o-nbq"><option value="5">5</option><option value="10">10</option><option value="15">15</option><option value="20">20</option></select></label>
  <label>Difficulté des questions<select id="o-progression"><option value="monte">Progression : Simple → Champion</option><option value="melange">Mélange des 5 niveaux</option><option value="facile">Facile : Simple et Moyenne</option><option value="dur">Difficile : Dure à Champion</option></select></label><label>Questions éclair (10 s, points doublés)<select id="o-eclair"><option value="non">Jamais</option><option value="parfois">De temps en temps</option><option value="souvent">Souvent</option></select></label>
  <label class="case">Hugo donne un indice pendant le chrono<input type="checkbox" id="o-indices"></label>
  <h4>Thèmes actifs</h4><div id="themes"></div>
- <label>Mode thème unique<select id="o-theme"><option value="">Non, thèmes actifs</option><option value="manga">Manga animé</option><option value="sport">Sport</option><option value="astro">Astronomie</option><option value="histoire">Histoire</option><option value="cinema">Cinéma</option><option value="devinette">Devinette</option><option value="foot">Foot</option><option value="geo">Géographie</option><option value="animaux">Animaux</option><option value="musique">Musique</option></select></label>
+ <label>Mode thème unique<select id="o-theme"><option value="">Non, thèmes actifs</option><option value="manga">Manga animé</option><option value="sport">Sport</option><option value="astro">Astronomie</option><option value="histoire">Histoire</option><option value="cinema">Cinéma</option><option value="devinette">Devinette</option><option value="foot">Foot</option><option value="geo">Géographie</option><option value="animaux">Animaux</option><option value="musique">Musique</option><option value="jeux">Jeux vidéo</option></select></label>
  <label class="case">Le chat vote le thème entre les manches<input type="checkbox" id="o-votetheme"></label>
  <h4>Énergie et pouvoirs</h4>
  <label class="case">Énergie et pouvoirs<input type="checkbox" id="o-energie"></label><label>Jokers par manche, 0 à 3<input type="number" id="o-jokers" min="0" max="3" inputmode="numeric"></label><label class="case">Bouclier (40 d’énergie)<input type="checkbox" id="o-bouclier"></label><label class="case">Vol de points (80 d’énergie)<input type="checkbox" id="o-vol"></label><label>Points volés au maximum, 10 à 100<input type="number" id="o-volpts" min="10" max="100" inputmode="numeric"></label><label class="case">Double personnel (70 d’énergie)<input type="checkbox" id="o-pvdouble"></label><label class="case">Chrono gelé (40 d’énergie)<input type="checkbox" id="o-pvgel"></label><label class="case">Les cadeaux donnent énergie ou pouvoirs<input type="checkbox" id="o-cadeaux"></label>
@@ -285,6 +287,7 @@ body.perf *{animation:none!important;transition:none!important}body.perf #carte,
  <label>Volume de la voix<input type="range" id="o-volvoice" min="0" max="100" step="5"></label>
   <label>Vitesse de la voix<input type="range" id="o-ratevoice" min="75" max="110" step="1"></label>
  <label>Hauteur de la voix<input type="range" id="o-pitchvoice" min="60" max="120" step="1"></label><p>Style « Naturel » par défaut : hauteur normale, débit calme. Plus la hauteur est basse, plus Hugo sonne grave — trop bas, ça devient robotique.</p>
+ <label>Rappels tapotage, abonnement et partage<select id="o-rappels"><option value="calme">Calme : toutes les 75 s environ</option><option value="normale">Normale : toutes les 40 s environ</option><option value="souvent">Souvent : toutes les 22 s environ</option></select></label><p>Hugo rappelle de tapoter pour la cagnotte, de s’abonner et de partager, en voix et en bandeau. Jamais pendant la lecture d’une question ni pendant la révélation : il attend un moment calme.</p>
  <label>Fréquence de parole et d’annonces<select id="o-freq"><option value="calme">Calme</option><option value="normale">Normale</option><option value="bavarde">Bavarde</option></select></label>
  <label class="case">Afficher la case de Hugo<input type="checkbox" id="o-comm"></label>
  <label>Taille de la case<select id="o-commtaille"><option value="petite">Petite</option><option value="moyenne">Moyenne</option></select></label>
@@ -307,7 +310,7 @@ body.perf *{animation:none!important;transition:none!important}body.perf #carte,
  </div></div></div>
  <div class="carte" id="s-tests"><h3><button class="tetiere" id="t-tests" data-ic="essai" aria-expanded="false"><span>Tests</span><small id="r-tests"></small></button></h3><div class="corps" inert><div>
  <p>Chaque bouton passe par le même chemin qu’un vrai événement du live, filtre compris. Bloqués pendant un vrai live.</p>
- <p id="test-result" role="status"></p><div class="tests"><button data-test="votes">Votes A, B, C, D et pourcentages</button><button data-test="reconnaissance">Reconnaissance des lettres</button><button data-test="spam">Spam « a a a » et foule</button><button data-test="bareme">Barème des points</button><button data-test="serie">Série de 5</button><button data-test="casse">Mauvaise réponse</button><button data-test="tard">Réponse trop tard</button><button data-test="arrivee">Arrivée en pleine question</button><button data-test="eclair">Question éclair</button><button data-test="plusrapides">Plus rapides</button><button data-test="energie">Énergie pleine</button><button data-test="joker">Joker</button><button data-test="bouclier">Bouclier</button><button data-test="vol">Vol de points</button><button data-test="cagnotte">Cagnotte du public</button><button data-test="cadeau-1">Cadeau 1 pièce</button><button data-test="cadeau-2">Cadeau 100 pièces</button><button data-test="cadeau-3">Cadeau 1000 pièces</button><button data-test="cadeau-serie">Série de 60 roses</button><button data-test="abonne">Nouvel abonné</button><button data-test="podium">Podium</button><button data-test="champion">Champion et défense</button><button data-test="general">Classement 1 à 20</button><button data-test="theme">Vote du thème</button><button data-test="annonces">Toutes les annonces</button><button data-test="annonce-voir">Voir une annonce</button><button data-test="interdit">Pseudo interdit</button><button data-test="attaque">Attaque de pseudos</button><button data-test="pause">Pause et reprise</button><button data-test="lancement">Lancement manuel et automatique</button><button data-test="vide">Salle vide, une manche</button><button data-test="boucle100">100 questions, 0 doublon</button><button data-test="banque">Questions et phrases</button><button data-test="niveaux">5 niveaux de difficulté</button><button data-test="affichage">Rien n’est recouvert</button><button data-test="plein">Plein écran</button><button data-test="sections">Sections du menu</button><button data-test="voix">Voix de Hugo</button><button data-test="son">Tester le son</button><button data-test="suite">Phase suivante</button></div>
+ <p id="test-result" role="status"></p><div class="tests"><button data-test="votes">Votes A, B, C, D et pourcentages</button><button data-test="reconnaissance">Reconnaissance des lettres</button><button data-test="spam">Spam « a a a » et foule</button><button data-test="bareme">Barème des points</button><button data-test="serie">Série de 5</button><button data-test="casse">Mauvaise réponse</button><button data-test="tard">Réponse trop tard</button><button data-test="arrivee">Arrivée en pleine question</button><button data-test="eclair">Question éclair</button><button data-test="plusrapides">Plus rapides</button><button data-test="energie">Énergie pleine</button><button data-test="joker">Joker</button><button data-test="bouclier">Bouclier</button><button data-test="vol">Vol de points</button><button data-test="cagnotte">Cagnotte du public</button><button data-test="cadeau-1">Cadeau 1 pièce</button><button data-test="cadeau-2">Cadeau 100 pièces</button><button data-test="cadeau-3">Cadeau 1000 pièces</button><button data-test="cadeau-serie">Série de 60 roses</button><button data-test="abonne">Nouvel abonné</button><button data-test="podium">Podium</button><button data-test="champion">Champion et défense</button><button data-test="general">Classement 1 à 20</button><button data-test="theme">Vote du thème</button><button data-test="annonces">Toutes les annonces</button><button data-test="annonce-voir">Voir une annonce</button><button data-test="rappels">Rappels tapotage / abonnement / partage</button><button data-test="avatars">Photos de profil</button><button data-test="social">Au revoir et abonné</button><button data-test="interdit">Pseudo interdit</button><button data-test="attaque">Attaque de pseudos</button><button data-test="pause">Pause et reprise</button><button data-test="lancement">Lancement manuel et automatique</button><button data-test="vide">Salle vide, une manche</button><button data-test="boucle100">100 questions, 0 doublon</button><button data-test="banque">Questions et phrases</button><button data-test="niveaux">5 niveaux de difficulté</button><button data-test="affichage">Rien n’est recouvert</button><button data-test="plein">Plein écran</button><button data-test="sections">Sections du menu</button><button data-test="voix">Voix de Hugo</button><button data-test="son">Tester le son</button><button data-test="suite">Phase suivante</button></div>
  <label class="case">Faux chat de démo (coupé dès que ton pseudo est enregistré)<input type="checkbox" id="o-demo"></label>
  </div></div></div>
 </section>
@@ -322,6 +325,7 @@ const APPUI = new Set('reponse reponses rep repond reponds repondre dis dirais d
 const SUITE = new Set('stp svp plz sur sure certain certaine obligatoire evident evidemment facile facil easy direct direc final finale obvious sans hesiter hesitation cest c est la le reponse rep bonne mdr lol ptdr xd haha hihi merci pour moi oui ok non bien tout le monde je suis pense crois bisous et j en e s u r e n gros enfin les gars team trop simple logique evidament jpense jcrois'.split(' '));
 const VERBE = new Set('quoi koi quel quelle qui ki ou est etait sera ete un une le la les toi moi tous toutes nous vous demain bientot tout plus pas pa cause peine peu voir faire dit ta te mon ma mes ce cette deux trois rien'.split(' '));
 const INTENTIONS = [
+  ['aurevoir', /\b(au revoir|aurevoir|bonne nuit|je pars|je quitte|je vais partir|je dois y aller|je vais dormir|je vais me coucher|a demain|a plus|bye|bonne soiree a tous|je vous laisse)\b/],
   ['robot', /\b(tu es|tes?|t es|es ?tu|est ce que tes?|vous etes|cest) ?(un|une)? ?(robot|bot|ia|humaine?|reele?|vraie?|vraie personne)\b/],
   ['nom', /\b(tu t ?ap+el+es?|cest quoi ton (nom|prenom)|ton (nom|prenom))\b/],
   ['regles', /\b(coment|comen|comman) .*(joue|jou|repond|marche|participe|fait)|\b(regles?|c est quoi (le|ce) jeu|on fait quoi|faut faire quoi)\b/],
@@ -349,7 +353,7 @@ function motsCles(message) {
     if (n === 1 || seule(av) || APPUI.has(av) || (i === 0 && (seule(ap) || mots.slice(1).every(x => SUITE.has(x) || seule(x)))) || (i === n - 1 && n <= 3)) L.push(m);
   });
   const court = n <= 3, pv = court ? mots.map(m => ({ joker: 'joker', jocker: 'joker', jokers: 'joker', bouclier: 'bouclier', boucliers: 'bouclier', bouclié: 'bouclier', bouclie: 'bouclier', shield: 'bouclier', vol: 'vol', vole: 'vol', voler: 'vol', volpoints: 'vol', double: 'double', doubler: 'double', gel: 'gel', geler: 'gel' })[m]).find(Boolean) || '' : '';
-  const th = court ? (n === 1 && /^(10|[1-9])$/.test(mots[0]) ? mots[0] : mots.map(m => ({ manga: 1, mangas: 1, anime: 1, animes: 1, sport: 2, sports: 2, astronomie: 3, astro: 3, espace: 3, histoire: 4, cinema: 5, cine: 5, film: 5, films: 5, devinette: 6, devinettes: 6, foot: 7, football: 7, geographie: 8, geo: 8, animaux: 9, animal: 9, musique: 10, music: 10 })[m]).find(Boolean) || '') : '';
+  const th = court ? (n === 1 && /^(11|10|[1-9])$/.test(mots[0]) ? mots[0] : mots.map(m => ({ manga: 1, mangas: 1, anime: 1, animes: 1, sport: 2, sports: 2, astronomie: 3, astro: 3, espace: 3, histoire: 4, cinema: 5, cine: 5, film: 5, films: 5, devinette: 6, devinettes: 6, foot: 7, football: 7, geographie: 8, geo: 8, animaux: 9, animal: 9, musique: 10, music: 10, jeux: 11, jeu: 11, gaming: 11, videogames: 11 })[m]).find(Boolean) || '') : '';
   if (pv) return pv; if (th && !L.length) return 't' + th;
   const D = [...new Set(L)], vote = D.length === 1 ? D[0] : D.length > 1 ? 'flou' : '';
   const net = plat.replace(/(.)\1{2,}/g, '$1').replace(/(.)\1+/g, (s, l) => l === 's' ? s : l), it = INTENTIONS.find(([, r]) => r.test(net));
@@ -359,7 +363,7 @@ function motsCles(message) {
 const $=s=>document.querySelector(s),TAU=Math.PI*2,clamp=(v,a,b)=>v<a?a:v>b?b:v,lerp=(a,b,t)=>a+(b-a)*t,ease=t=>t*t*(3-2*t);
 const R=Math.random,pick=a=>a[R()*a.length|0],cv=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
 const SERVEUR=false,LOCAL=/^file:|^http:\/\/(localhost|127\.)/.test(location.href); // GitHub Pages statique : Euler direct depuis l'appareil, comme Marco
-const VERSION=5,FONT='"Barlow Condensed","Arial Narrow",sans-serif';
+const VERSION=7,FONT='"Barlow Condensed","Arial Narrow",sans-serif';
 const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),mix=(a,b,t)=>{const A=rgb(a),B=rgb(b);return'#'+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,'0')).join('')};
 const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
 const court=(n,m=15)=>n.length>m?n.slice(0,m-1)+'…':n,milliers=n=>String(n).replace(/\B(?=(\d{3})+$)/g,'\u202f'),melange=a=>{for(let i=a.length;--i>0;){const j=R()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -408,6 +412,7 @@ const ICO={
  lecture:['M7 4.4v15.2L19.4 12z',1],
  globe:['M12 2.8a9.2 9.2 0 1 0 0 18.4 9.2 9.2 0 0 0 0-18.4zM2.8 12h18.4M12 2.8c2.8 2.6 4.2 5.7 4.2 9.2S14.8 18.6 12 21.2c-2.8-2.6-4.2-5.7-4.2-9.2S9.2 5.4 12 2.8z'],
  patte:['M7.2 10.2a2 2.4 0 1 0 0-4.8 2 2.4 0 0 0 0 4.8zM12 8.4a2.1 2.6 0 1 0 0-5.2 2.1 2.6 0 0 0 0 5.2zM16.8 10.2a2 2.4 0 1 0 0-4.8 2 2.4 0 0 0 0 4.8zM12 12.2c3.4 0 6.2 2.5 6.2 5.3 0 2-1.7 3.2-3.9 2.6-1.5-.4-3.1-.4-4.6 0-2.2.6-3.9-.6-3.9-2.6 0-2.8 2.8-5.3 6.2-5.3z',1],
+ manette:['M7 8h10a5 5 0 0 1 5 5v1a3.5 3.5 0 0 1-6.2 2.2L14.5 15h-5l-1.3 1.2A3.5 3.5 0 0 1 2 14v-1a5 5 0 0 1 5-5zM7 11v4M5 13h4M16.5 11.5h.01M19 14h.01'],
  note:['M9 18.4V5.2l10-2v12.4M9 18.4a3.2 2.8 0 1 1-6.4 0 3.2 2.8 0 0 1 6.4 0zM19 15.6a3.2 2.8 0 1 1-6.4 0 3.2 2.8 0 0 1 6.4 0z']};
 // Les textes du jeu utilisent des symboles courts ; à l'affichage, chacun devient une icône de la famille ci-dessus.
 const SIGNE={'🛡':'bouclier','❤':'coeur','🎁':'cadeau','🌹':'rose','👑':'couronne','⭐':'etoile','⚡':'eclair','🛞':'pneu','🔥':'flamme','🌀':'toupie','⚠':'alerte','🏁':'drapeau','🟢':'drapeau','🤖':'robot','🚀':'monte','⏱':'chrono','🌧':'pluie','💨':'vent','🚨':'gyro','✅':'ok','🏎':'f1','🎨':'f1','🗳':'vote','👥':'pilotes','🏆':'coupe','⚙':'reglages','🎙':'micro','▶':'lecture'};
@@ -439,11 +444,11 @@ const BAR={
 };
 const points=(t,T,serie,x2,niv=1)=>Math.round((BAR.base+Math.round(BAR.vitesse*clamp(1-t/T,0,1))+Math.min(BAR.serieMax,Math.max(0,serie-1)*BAR.serie))*(x2?BAR.double:1)*(BAR.mult[niv]||1));
 /* ---------- réglages ---------- */
-const DEF={user:'',key:'',url:'ws://localhost:21213/',demo:true,autoStart:false,dQuestion:18,dRevele:9,nbQ:10,themesOff:'',theme:'',voteTheme:true,eclair:'parfois',progression:'monte',indices:true,follow:true,energie:true,jokers:1,bouclier:true,vol:true,volPts:50,pvDouble:false,pvGel:false,effCadeaux:true,cagnotte:true,palierBonus:'energie',annonces:true,annTaille:'normale',bloques:'neutre',comm:true,commTaille:'petite',sous:true,freq:'normale',voice:true,volVoice:80,rateVoice:94,pitchVoice:100,voiceId:'',voiceName:'',voicePreset:'naturel',mute:false,music:true,volMusic:14,volFx:40,ver:VERSION};
+const DEF={user:'',key:'',url:'ws://localhost:21213/',demo:true,autoStart:false,dQuestion:21,dRevele:9,nbQ:10,themesOff:'',theme:'',voteTheme:true,eclair:'parfois',progression:'monte',indices:true,follow:true,energie:true,jokers:1,bouclier:true,vol:true,volPts:50,pvDouble:false,pvGel:false,effCadeaux:true,cagnotte:true,palierBonus:'energie',annonces:true,annTaille:'normale',bloques:'neutre',comm:true,commTaille:'petite',sous:true,freq:'normale',rappels:'souvent',voice:true,volVoice:80,rateVoice:94,pitchVoice:100,voiceId:'',voiceName:'',voicePreset:'naturel',mute:false,music:true,volMusic:14,volFx:40,ver:VERSION};
 const S={...DEF};
-try{const old=JSON.parse(localStorage.getItem('quizlive')||'{}');for(const k in DEF)if(k!='ver'&&typeof old[k]===typeof DEF[k])S[k]=old[k]}catch{}
+try{const old=JSON.parse(localStorage.getItem('quizlive')||'{}');for(const k in DEF)if(k!='ver'&&typeof old[k]===typeof DEF[k])S[k]=old[k];if((old.ver||0)<6&&S.dQuestion==18)S.dQuestion=21}catch{}
 for(const[k,a,b]of[['dQuestion',12,30],['dRevele',6,15],['nbQ',5,20],['jokers',0,3],['volPts',10,100],['volVoice',0,100],['rateVoice',75,110],['pitchVoice',60,120],['volMusic',0,100],['volFx',0,100]]){const v=Number(S[k]);S[k]=Number.isFinite(v)?clamp(Math.round(v),a,b):DEF[k]}
-for(const[k,v]of[['commTaille',['petite','moyenne']],['freq',['calme','normale','bavarde']],['eclair',['non','parfois','souvent']],['progression',['monte','melange','facile','dur']],['palierBonus',['energie','double']],['annTaille',['normale','grande']],['theme',['','manga','sport','astro','histoire','cinema','devinette','foot','geo','animaux','musique']],['bloques',['neutre','ignore']],['voicePreset',['grave','naturel','energique','perso']]])if(!v.includes(S[k]))S[k]=DEF[k];
+for(const[k,v]of[['commTaille',['petite','moyenne']],['freq',['calme','normale','bavarde']],['rappels',['calme','normale','souvent']],['eclair',['non','parfois','souvent']],['progression',['monte','melange','facile','dur']],['palierBonus',['energie','double']],['annTaille',['normale','grande']],['theme',['','manga','sport','astro','histoire','cinema','devinette','foot','geo','animaux','musique']],['bloques',['neutre','ignore']],['voicePreset',['grave','naturel','energique','perso']]])if(!v.includes(S[k]))S[k]=DEF[k];
 if(![5,10,15,20].includes(S.nbQ))S.nbQ=10;
 const save=()=>{try{localStorage.setItem('quizlive',JSON.stringify(S))}catch{}};
 
@@ -2560,8 +2565,209 @@ musique:`#Instruments
 5|Combien de dièses comporte la tonalité de mi majeur ?|4|3|5|2|Mi majeur comporte quatre dièses.
 5|Quelle est la dominante de la tonalité de ré majeur ?|La|Sol|Si|Fa dièse|La dominante est le cinquième degré, soit la.
 5|Quelle est la sous-dominante de la tonalité de do majeur ?|Fa|Sol|Ré|La|La sous-dominante est le quatrième degré, soit fa.
-5|Dans la gamme de do majeur, sur quelle note commence le mode dorien ?|Ré|Mi|Fa|Sol|Le mode dorien commence sur le deuxième degré, soit ré.`};
-const CATS={manga:['Manga animé','#ff5fb8','livre'],sport:['Sport','#ff7a3c','ballon'],astro:['Astronomie','#5aa8ff','fusee'],histoire:['Histoire','#ffb22e','chateau'],cinema:['Cinéma','#b06bff','clap'],devinette:['Devinette','#2fd08a','devine'],foot:['Foot','#22c55e','ballon'],geo:['Géographie','#38bdf8','globe'],animaux:['Animaux','#f59e0b','patte'],musique:['Musique','#e879f9','note']},THEMES=Object.keys(CATS);
+5|Dans la gamme de do majeur, sur quelle note commence le mode dorien ?|Ré|Mi|Fa|Sol|Le mode dorien commence sur le deuxième degré, soit ré.`,
+jeux:`#Jeux vidéo
+1|Quel est le métier de Mario ?|Plombier|Pompier|Boulanger|Facteur|Mario est le plombier héros de nombreux jeux Nintendo.
+1|De quel animal Sonic est-il inspiré ?|Un hérisson|Un renard|Un lapin|Un écureuil|Sonic est un hérisson bleu capable de courir très vite.
+1|Quel est le type de Pikachu ?|Électrik|Feu|Eau|Plante|Pikachu est un Pokémon de type Électrik.
+1|Dans quelle série de jeux Link est-il le héros ?|The Legend of Zelda|Metroid|Kirby|F-Zero|Link est le héros principal de la série The Legend of Zelda.
+1|Que mange principalement Pac-Man dans le labyrinthe ?|Des pastilles|Des pièces d'or|Des champignons|Des étoiles|Pac-Man progresse en avalant les pastilles du labyrinthe.
+1|Quel jeu consiste à empiler des pièces qui tombent pour compléter des lignes ?|Tetris|Pong|Snake|Arkanoid|Dans Tetris, les lignes complètes disparaissent.
+1|Quelle entreprise fabrique les consoles Xbox ?|Microsoft|Sony|Nintendo|Atari|Xbox est la marque de consoles de Microsoft.
+1|Quelle console Nintendo utilise des manettes détachables appelées Joy-Con ?|Nintendo Switch|Nintendo 64|GameCube|Wii U|Les Joy-Con sont les manettes détachables de la Nintendo Switch.
+1|Avec quoi construit-on principalement dans Minecraft ?|Des blocs cubiques|Des cartes à jouer|Des dominos|Des briques en verre uniquement|Le monde de Minecraft est composé de blocs que l'on peut placer et détruire.
+1|Dans Among Us, quel rôle doit éliminer les membres d'équipage sans se faire repérer ?|L'Imposteur|Le Capitaine|Le Mécanicien|Le Médecin|L'Imposteur sabote le vaisseau et élimine discrètement l'équipage.
+1|Dans Fortnite Battle Royale, quel est l'objectif principal ?|Être le dernier joueur ou la dernière équipe en vie|Marquer le plus de buts|Terminer une course en premier|Construire la plus haute tour|Le vainqueur est le dernier survivant de la partie.
+1|Quel animal est Donkey Kong ?|Un gorille|Un ours|Un hippopotame|Un kangourou|Donkey Kong est un gorille portant une cravate rouge.
+1|Que fait Kirby pour copier le pouvoir de certains ennemis ?|Il les aspire|Il les photographie|Il les suit|Il les transforme en étoiles|Kirby aspire ses ennemis puis peut copier leur capacité.
+1|Quel sport est au centre de la série EA Sports FC ?|Le football|Le basket-ball|Le tennis|Le hockey sur glace|EA Sports FC est une série de jeux de football.
+1|Quelle particularité physique distingue Rayman ?|Il n'a ni bras ni jambes visibles|Il possède trois yeux|Il a des ailes de dragon|Il porte toujours un casque de moto|Les mains et les pieds de Rayman flottent sans bras ni jambes visibles.
+1|Avec quel objet capture-t-on généralement un Pokémon sauvage ?|Une Poké Ball|Un filet à papillons|Une cage en bois|Un lasso|Les Dresseurs utilisent des Poké Balls pour capturer les Pokémon.
+1|Quel personnage de Nintendo est un petit champignon à chapeau rouge et blanc ?|Toad|Koopa|Goomba|Boo|Toad est le petit personnage champignon de Nintendo.
+1|Dans quel jeu pose-t-on des blocs pour construire et survivre ?|Minecraft|Tetris|Pac-Man|Snake|Minecraft permet de construire avec des blocs.
+2|Quelle héroïne en armure est le personnage principal de la série Metroid ?|Samus Aran|Jill Valentine|Aloy|Bayonetta|Samus Aran est la chasseuse de primes héroïne de Metroid.
+2|Dans quelle série de jeux de tir le Master Chief est-il le héros ?|Halo|Gears of War|Destiny|Doom|Le Master Chief est le protagoniste emblématique de Halo.
+2|Comment s'appelle le fils de Kratos dans God of War (2018) ?|Atreus|Thor|Baldur|Mimir|Atreus accompagne Kratos pendant son voyage nordique.
+2|Quelle est la profession de Geralt de Riv dans The Witcher ?|Sorceleur|Forgeron|Alchimiste royal|Capitaine de navire|Geralt est un sorceleur qui chasse des monstres contre rémunération.
+2|Dans quel jeu Cloud Strife est-il le héros principal ?|Final Fantasy VII|Final Fantasy X|Kingdom Hearts|Chrono Trigger|Cloud Strife est le protagoniste de Final Fantasy VII.
+2|De quelle ville italienne Ezio Auditore est-il originaire ?|Florence|Venise|Rome|Naples|Ezio Auditore vient d'une famille noble de Florence.
+2|Qui a créé Mega Man ?|Le docteur Light|Le docteur Wily|Le professeur Oak|Le docteur Eggman|Le docteur Thomas Light est le créateur de Mega Man.
+2|Qui est l'ennemi principal de Crash Bandicoot ?|Le docteur Neo Cortex|Le docteur Eggman|Bowser|Ganondorf|Le docteur Neo Cortex cherche régulièrement à conquérir le monde.
+2|Comment s'appelle l'aspirateur utilisé par Luigi pour capturer les fantômes ?|L'Ectoblast|Le Fantômator|L'Aspirator|Le Spectrojet|Luigi utilise l'Ectoblast dans la série Luigi's Mansion.
+2|De quel royaume la princesse Peach est-elle la souveraine ?|Le Royaume Champignon|Hyrule|Dream Land|Le Royaume de Sarasaland|La princesse Peach règne sur le Royaume Champignon.
+2|Quel titre porte Bowser ?|Roi des Koopas|Empereur des Goombas|Prince des Boos|Seigneur des Lakitus|Bowser est le roi des Koopas.
+2|Quel support de jeu utilisait principalement la première PlayStation ?|Le CD-ROM|La cartouche|La disquette|Le Blu-ray|Les jeux de la première PlayStation étaient distribués sur CD-ROM.
+2|Quel support de jeu utilisait la Nintendo 64 ?|La cartouche|Le DVD|Le CD-ROM|Le Blu-ray|La Nintendo 64 utilisait des cartouches de jeu.
+2|Comment s'appelle la carte mémoire de la Dreamcast dotée d'un petit écran ?|VMU|Memory Stick|PocketStation|Game Pak|La VMU servait de carte mémoire et pouvait afficher des informations.
+2|Quelle manette Nintendo a popularisé la détection de mouvements sur Wii ?|La Wii Remote|Le Joy-Con|La manette Pro|Le Power Glove|La Wii Remote détectait les mouvements du joueur.
+2|Quelle console Nintendo utilisait des mini-disques optiques comme support de jeu ?|GameCube|Nintendo 64|Super Nintendo|Wii U|Les jeux GameCube étaient gravés sur des mini-disques optiques.
+2|Comment s'appellent les gâchettes de la DualSense dont la résistance peut changer selon l'action ?|Les gâchettes adaptatives|Les gâchettes magnétiques|Les gâchettes rotatives|Les gâchettes élastiques|Les gâchettes adaptatives de la DualSense modifient leur résistance.
+2|Quel studio a développé Elden Ring ?|FromSoftware|CD Projekt Red|Bethesda Game Studios|Ubisoft Montréal|Elden Ring a été développé par FromSoftware.
+2|De quelle ville réelle Vice City s'inspire-t-elle principalement ?|Miami|Los Angeles|New York|Las Vegas|Vice City reprend notamment l'ambiance et l'architecture de Miami.
+2|Quelle intelligence artificielle guide puis affronte le joueur dans Portal ?|GLaDOS|Cortana|SHODAN|EDI|GLaDOS supervise les tests du centre d'enrichissement d'Aperture Science.
+2|Dans quel complexe scientifique Gordon Freeman travaille-t-il au début de Half-Life ?|Black Mesa|Aperture Science|Umbrella Corporation|Vault-Tec|Gordon Freeman est chercheur au centre de recherche de Black Mesa.
+2|Dans quelle ville se déroulent les premiers événements de Resident Evil 2 ?|Raccoon City|Silent Hill|Liberty City|Midgar|Resident Evil 2 se déroule principalement à Raccoon City.
+2|Comment s'appelle le projectile d'énergie lancé par Ryu dans Street Fighter ?|Hadoken|Shoryuken|Tatsumaki|Sonic Boom|Le Hadoken est le projectile d'énergie caractéristique de Ryu.
+2|Comment appelle-t-on le coup de grâce spectaculaire de Mortal Kombat ?|Fatality|Brutality Combo|Ultra Combo|Finisher royal|Une Fatality permet d'achever l'adversaire après le combat.
+2|Quel Pokémon peut évoluer notamment en Aquali, Voltali et Pyroli ?|Évoli|Pikachu|Rondoudou|Mélofée|Évoli possède de nombreuses évolutions différentes.
+2|Quel bâtiment faut-il détruire pour gagner une partie de League of Legends ?|Le Nexus adverse|La tour du milieu uniquement|La base du Baron Nashor|Le magasin adverse|La victoire s'obtient en détruisant le Nexus de l'équipe adverse.
+2|Quels deux éléments Rocket League mélange-t-il principalement ?|Le football et les voitures|Le basket-ball et les motos|Le tennis et les avions|Le golf et les bateaux|Dans Rocket League, des voitures frappent un ballon pour marquer des buts.
+2|Quel coureur la carapace bleue de Mario Kart vise-t-elle généralement ?|Celui en tête de la course|Le dernier coureur|Le coureur le plus proche|Un coureur choisi au hasard|La carapace bleue poursuit généralement le coureur classé premier.
+2|Quel est l'objectif principal d'un match classique de Splatoon ?|Recouvrir le plus de territoire possible avec son encre|Détruire toutes les bases ennemies|Marquer dix buts|Terminer un parcours sans tomber|L'équipe gagnante est celle qui a encré la plus grande surface.
+2|Qui est le héros du jeu Hades ?|Zagreus|Achille|Orphée|Thanatos|Zagreus, fils d'Hadès, tente de quitter les Enfers.
+2|Quelle arme emblématique Sora utilise-t-il dans Kingdom Hearts ?|La Keyblade|La Master Sword|La Buster Sword|Le sabre laser|La Keyblade est l'arme caractéristique de Sora.
+2|Quel studio a créé Mario ?|Nintendo|Sega|Ubisoft|Sony|Mario est la mascotte historique de Nintendo.
+2|Que signifie RPG dans le jeu vidéo ?|Jeu de rôle|Jeu de course|Jeu de tir|Jeu de plateforme|RPG signifie « role-playing game », soit jeu de rôle.
+2|Que désigne un FPS ?|Un jeu de tir à la première personne|Un jeu de stratégie au tour par tour|Un jeu de course en vue aérienne|Un jeu de gestion de ville|Dans un FPS, on voit l'action à travers les yeux du personnage.
+2|Quel studio a développé Minecraft ?|Mojang|Epic Games|Valve|Blizzard Entertainment|Minecraft a été développé par Mojang.
+2|À quel genre appartient le mode le plus connu de Fortnite ?|Battle royale|Jeu de rôle|Simulation de vol|Jeu de puzzle|Fortnite est surtout connu pour son mode battle royale.
+2|Dans Tetris, que doit-on aligner pour faire disparaître des lignes ?|Des blocs|Des cartes|Des pièces d'or|Des voitures|Dans Tetris, on complète des lignes avec des blocs qui tombent.
+2|Quel personnage jaune mange des pac-gommes dans un labyrinthe ?|Pac-Man|Sonic|Kirby|Mega Man|Pac-Man avance dans un labyrinthe en mangeant des pac-gommes.
+2|Sonic est la mascotte de quel éditeur ?|Sega|Nintendo|Sony|Capcom|Sonic est la mascotte de Sega.
+2|Quel studio développe la série Grand Theft Auto ?|Rockstar Games|Ubisoft|Bethesda Game Studios|Electronic Arts|Grand Theft Auto est développé par Rockstar Games.
+2|Quel studio a développé The Witcher 3: Wild Hunt ?|CD Projekt Red|BioWare|FromSoftware|Naughty Dog|The Witcher 3 a été développé par CD Projekt Red.
+2|Quel éditeur publie la série Assassin's Creed ?|Ubisoft|Activision|Square Enix|Bandai Namco|Assassin's Creed est une série d'Ubisoft.
+2|Quelle console de Nintendo peut s'utiliser à la fois en mode portable et branchée au téléviseur ?|La Nintendo Switch|La Game Boy|La Nintendo 64|La GameCube|La Nintendo Switch est une console hybride.
+2|Quelle entreprise a commercialisé la Game Boy ?|Nintendo|Sega|Sony|Atari|La Game Boy est une console portable de Nintendo.
+2|Comment s'appelle la manette de la PlayStation 5 ?|DualSense|DualShock 2|Joy-Con|Pro Controller|La manette de la PlayStation 5 s'appelle DualSense.
+2|Que signifie MMORPG ?|Jeu de rôle en ligne massivement multijoueur|Jeu de course en ligne|Jeu de tir en solo|Jeu de plateforme en coopération locale|Un MMORPG réunit de nombreux joueurs dans un monde en ligne.
+2|Dans un jeu de plateforme, quelle action est au cœur du jeu ?|Sauter|Conduire|Tirer à la première personne|Gérer une ville|Les jeux de plateforme reposent surtout sur les sauts et les déplacements.
+2|Quel studio a créé Portal ?|Valve|Epic Games|id Software|Gearbox Software|Portal a été développé par Valve.
+2|Kratos est le personnage principal de quelle série ?|God of War|Devil May Cry|Bayonetta|Darksiders|Kratos est le héros de God of War.
+2|Dans Minecraft, quelle action permet de fabriquer des objets à partir de ressources ?|L'artisanat|La conduite|Le pilotage|La danse|Dans Minecraft, l'artisanat permet de transformer des ressources en objets.
+2|À quel genre appartient League of Legends ?|MOBA|Battle royale|Jeu de course|Simulation agricole|League of Legends est un MOBA, un jeu d'arène de bataille en ligne.
+2|Quel studio a développé Overwatch ?|Blizzard Entertainment|Riot Games|Valve|Bungie|Overwatch a été développé par Blizzard Entertainment.
+2|Dans Stardew Valley, quelle activité est au centre du jeu ?|L'agriculture|La course automobile|Le tir tactique|La gestion d'un aéroport|Stardew Valley est un jeu de simulation agricole.
+2|À quel genre appartient Les Sims ?|Simulation de vie|Jeu de tir|Jeu de combat|Battle royale|Les Sims est une série de simulation de vie.
+2|Dans Civilization, comment se déroulent les parties ?|Au tour par tour|En temps réel uniquement|En vue à la première personne|Sans aucune décision du joueur|Civilization est un jeu de stratégie au tour par tour.
+2|Quel éditeur est à l'origine de Resident Evil ?|Capcom|Konami|Square Enix|Ubisoft|Resident Evil est une série de Capcom.
+2|Quel éditeur publie la série Final Fantasy ?|Square Enix|Nintendo|Sony|Atlus|Final Fantasy est la série phare de Square Enix.
+2|À quel genre appartient Street Fighter ?|Jeu de combat|Jeu de rôle|Jeu de course|Jeu de gestion|Street Fighter est un jeu de combat.
+2|Quel type de jeu est Mario Kart ?|Un jeu de course|Un jeu de puzzle|Un jeu de rôle|Un jeu de gestion|Mario Kart est un jeu de course de karts.
+2|Que représente la barre de santé d'un personnage ?|Ses points de vie restants|Son niveau d'expérience|La quantité d'or possédée|Le temps restant avant la fin du niveau|La barre de santé indique les points de vie restants du personnage.
+2|À quoi sert une sauvegarde dans un jeu vidéo ?|À reprendre sa progression plus tard|À augmenter la luminosité|À changer la langue du jeu|À éteindre la console|Une sauvegarde permet de conserver sa progression et de la reprendre plus tard.
+2|Dans quel jeu Mario évolue-t-il pour la première fois dans un univers entièrement en 3D ?|Super Mario 64|Super Mario World|Super Mario Bros. 3|New Super Mario Bros.|Super Mario 64 est le premier jeu de plateforme Mario en 3D.
+2|Quel studio a développé Fortnite ?|Epic Games|Valve|Bungie|Respawn Entertainment|Fortnite a été développé par Epic Games.
+2|Quel studio a développé Among Us ?|Innersloth|Supergiant Games|Team Cherry|ConcernedApe|Among Us a été développé par Innersloth.
+2|Quel studio a développé The Legend of Zelda: Breath of the Wild ?|Nintendo EPD|Game Freak|Monolith Soft|HAL Laboratory|Breath of the Wild a été développé par Nintendo EPD.
+2|Comment s'appelle le plombier frère de Mario ?|Luigi|Wario|Toad|Yoshi|Luigi est le frère de Mario.
+2|Quel dinosaure vert Mario peut-il monter dans plusieurs jeux ?|Yoshi|Birdo|Koopa|Rex|Yoshi est le dinosaure que Mario peut monter.
+2|Dans quel jeu incarne-t-on un chevalier qui explore Hallownest ?|Hollow Knight|Celeste|Ori and the Blind Forest|Dead Cells|Hollow Knight se déroule dans le royaume de Hallownest.
+2|Quel studio a développé Celeste ?|Maddy Makes Games|Team Cherry|Supergiant Games|ConcernedApe|Celeste a été développé par Maddy Makes Games.
+2|Comment s'appelle le héros de la série Uncharted ?|Nathan Drake|Joel Miller|Sam Fisher|Desmond Miles|Nathan Drake est le héros d'Uncharted.
+2|Quel studio a développé Hollow Knight ?|Team Cherry|Maddy Makes Games|Supergiant Games|Moon Studios|Hollow Knight a été développé par Team Cherry.
+2|Comment s'appelle le héros de la série Assassin's Creed II ?|Ezio Auditore|Altaïr Ibn-La'Ahad|Edward Kenway|Arno Dorian|Ezio Auditore est le héros d'Assassin's Creed II.
+2|Quel studio a développé Ori and the Blind Forest ?|Moon Studios|Team Cherry|Playdead|Thatgamecompany|Ori and the Blind Forest a été développé par Moon Studios.
+2|Dans quel jeu incarne-t-on un chat dans une ville futuriste peuplée de robots ?|Stray|Ghostwire: Tokyo|Detroit: Become Human|Cyberpunk 2077|Stray fait incarner un chat dans une cité futuriste.
+2|Quel studio a développé It Takes Two ?|Hazelight Studios|Supergiant Games|Arrowhead Game Studios|Warhorse Studios|It Takes Two a été développé par Hazelight Studios.
+2|Comment s'appelle la princesse du royaume d'Hyrule ?|Zelda|Peach|Daisy|Rosalina|La princesse Zelda appartient à la famille royale d'Hyrule.
+2|Quel personnage de Nintendo porte une casquette rouge et une moustache ?|Mario|Luigi|Wario|Toad|Mario porte une casquette rouge et une moustache.
+2|Dans Animal Crossing, quel personnage tient la boutique et prête de l'argent au joueur ?|Tom Nook|Kéké|Rounard|Blaise|Tom Nook gère notamment le prêt du joueur.
+2|Quel studio a développé Baldur's Gate 3 ?|Larian Studios|BioWare|Obsidian Entertainment|CD Projekt Red|Baldur's Gate 3 a été développé par Larian Studios.
+2|Quel studio a développé Stardew Valley ?|ConcernedApe|Chucklefish|Supergiant Games|Team Cherry|Stardew Valley a été créé par ConcernedApe.
+2|Comment s'appelle le héros de la série Devil May Cry ?|Dante|Vergil|Nero|Bayonetta|Dante est le héros principal de Devil May Cry.
+2|Quel studio a développé Cuphead ?|Studio MDHR|Team Cherry|Moon Studios|Playdead|Cuphead a été développé par Studio MDHR.
+2|Dans quel jeu incarne-t-on un renard dans un monde isométrique mystérieux ?|Tunic|Stray|Hollow Knight|Celeste|Tunic fait incarner un petit renard.
+2|Quel studio a développé Factorio ?|Wube Software|Ludeon Studios|Coffee Stain Studios|ZA/UM|Factorio a été développé par Wube Software.
+3|Qui est le créateur de Mario et l'un des créateurs de The Legend of Zelda ?|Shigeru Miyamoto|Hideo Kojima|Yuji Naka|Masahiro Sakurai|Shigeru Miyamoto a créé Mario et participé à la création de The Legend of Zelda.
+3|Hideo Kojima est surtout connu pour avoir créé quelle série ?|Metal Gear|Final Fantasy|Resident Evil|Persona|Hideo Kojima est le créateur de la série Metal Gear.
+3|Que désigne un metroidvania ?|Un jeu d'exploration dans une carte interconnectée|Un jeu de course en monde ouvert|Un jeu de tir en arène|Un jeu de gestion au tour par tour|Un metroidvania repose sur l'exploration progressive d'une carte interconnectée.
+3|Que signifie la mort permanente dans un jeu ?|La perte définitive du personnage ou de la partie après sa mort|La réapparition immédiate au même endroit|La sauvegarde automatique avant chaque combat|L'absence totale de difficulté|Avec la mort permanente, mourir entraîne la perte définitive du personnage ou de la partie.
+3|Que désigne un speedrun ?|Le fait de terminer un jeu le plus vite possible|Le fait de jouer sans jamais sauvegarder|Le fait de terminer un jeu sans mourir|Le fait de jouer uniquement en ligne|Un speedrun consiste à terminer un jeu le plus rapidement possible.
+3|Quelle a été la dernière console de salon de Sega ?|La Dreamcast|La Saturn|La Mega Drive|La Master System|La Dreamcast a été la dernière console de salon de Sega.
+3|Quel compositeur a signé les musiques des premiers épisodes de Final Fantasy ?|Nobuo Uematsu|Koji Kondo|Michiru Yamane|Yasunori Mitsuda|Nobuo Uematsu a composé les musiques des premiers épisodes de Final Fantasy.
+3|Quel studio a développé The Last of Us ?|Naughty Dog|Santa Monica Studio|Guerrilla Games|Sucker Punch Productions|The Last of Us a été développé par Naughty Dog.
+3|Que désigne une hitbox ?|La zone utilisée pour détecter les collisions|La zone d'affichage des scores|Le menu des options|Le point de sauvegarde|Une hitbox est la zone qui sert à détecter les collisions.
+3|Que permet le mode New Game Plus ?|Recommencer le jeu en conservant certains éléments de la partie précédente|Jouer sans manette|Changer de console en cours de partie|Supprimer définitivement sa sauvegarde|Le New Game Plus permet de recommencer en conservant certains éléments déjà obtenus.
+3|Quel studio a développé Persona 5 ?|Atlus|Square Enix|Bandai Namco|Capcom|Persona 5 a été développé par Atlus.
+3|En quelle année le jeu d'arcade Pong d'Atari est-il sorti ?|1972|1970|1974|1976|Pong est sorti en arcade en 1972.
+3|Qui a conçu Space Invaders ?|Tomohiro Nishikado|Tōru Iwatani|Yū Suzuki|Masahiro Sakurai|Space Invaders a été conçu par Tomohiro Nishikado.
+3|Sous quel nom Mario apparaît-il dans le Donkey Kong d'arcade de 1981 ?|Jumpman|Mario|Luigi|Stanley|Le héros de Donkey Kong s'appelait alors Jumpman.
+3|En quelle année le premier Sonic the Hedgehog est-il sorti sur Mega Drive ?|1991|1989|1993|1995|Sonic the Hedgehog est sorti en 1991.
+3|En quelle année la première PlayStation est-elle sortie au Japon ?|1994|1992|1995|1996|La PlayStation est sortie au Japon en décembre 1994.
+3|Qui a créé Minecraft ?|Markus Persson|Jens Bergensten|Notch Johnson|Phil Spencer|Minecraft a été créé par Markus Persson, surnommé Notch.
+3|Qui est le créateur de la série Final Fantasy ?|Hironobu Sakaguchi|Nobuo Uematsu|Yoshinori Kitase|Tetsuya Nomura|Final Fantasy a été créé par Hironobu Sakaguchi.
+3|Qui a réalisé le premier Resident Evil ?|Shinji Mikami|Hideki Kamiya|Jun Takeuchi|Keiji Inafune|Le premier Resident Evil a été réalisé par Shinji Mikami.
+3|Quel est le nom du héros de Half-Life ?|Gordon Freeman|Adrian Shephard|Barney Calhoun|Isaac Kleiner|Le héros de Half-Life est Gordon Freeman.
+3|Quel est le nom de l'héroïne de Portal ?|Chell|Alyx Vance|GLaDOS|Caroline|L'héroïne de Portal s'appelle Chell.
+3|Quel studio a développé Dark Souls ?|FromSoftware|Team Ninja|PlatinumGames|Capcom|Dark Souls a été développé par FromSoftware.
+3|Quel studio a développé Doom en 1993 ?|id Software|Valve|Epic Games|Raven Software|Doom a été développé par id Software.
+3|En quelle année World of Warcraft est-il sorti ?|2004|2002|2006|2008|World of Warcraft est sorti en 2004.
+3|Combien de formes différentes de tétriminos existe-t-il dans Tetris ?|7|5|6|8|Tetris compte sept tétriminos différents.
+3|Combien d'étoiles de puissance peut-on obtenir au maximum dans Super Mario 64 ?|120|100|110|150|Super Mario 64 compte 120 étoiles de puissance.
+3|Quel héros incarne-t-on dans le premier Castlevania ?|Simon Belmont|Richter Belmont|Trevor Belmont|Alucard|Le héros du premier Castlevania est Simon Belmont.
+3|Qui a créé Kirby ?|Masahiro Sakurai|Shigeru Miyamoto|Satoshi Tajiri|Takashi Tezuka|Kirby a été créé par Masahiro Sakurai.
+3|Qui est le créateur de la franchise Pokémon ?|Satoshi Tajiri|Junichi Masuda|Ken Sugimori|Shigeru Miyamoto|Pokémon a été créé par Satoshi Tajiri.
+3|Quelle est la console de salon la plus vendue de l'histoire ?|PlayStation 2|Nintendo Switch|PlayStation 4|Wii|La PlayStation 2 reste la console de salon la plus vendue.
+3|Quel est le jeu vidéo le plus vendu de l'histoire ?|Minecraft|Grand Theft Auto V|Tetris sur Game Boy|Wii Sports|Minecraft est le jeu vidéo le plus vendu de l'histoire.
+3|En quelle année Nintendo a-t-elle été fondée ?|1889|1901|1949|1977|Nintendo a été fondée en 1889 à Kyoto.
+3|Qui a cofondé Atari avec Nolan Bushnell ?|Ted Dabney|Steve Jobs|Steve Wozniak|Ralph Baer|Atari a été cofondée par Nolan Bushnell et Ted Dabney.
+3|Quelle fut la première console de salon commercialisée ?|Magnavox Odyssey|Atari 2600|Coleco Telstar|Fairchild Channel F|La Magnavox Odyssey, sortie en 1972, fut la première console de salon commercialisée.
+3|Quelle partie de la Triforce est associée à la princesse Zelda ?|La Sagesse|Le Courage|La Force|Le Temps|Zelda est associée à la Triforce de la Sagesse.
+3|Quel studio a développé le premier Grand Theft Auto ?|DMA Design|Rockstar North|Rockstar Leeds|Bungie|Le premier Grand Theft Auto a été développé par DMA Design.
+3|Qui est le compositeur principal de Chrono Trigger ?|Yasunori Mitsuda|Nobuo Uematsu|Koji Kondo|Yoko Shimomura|La musique de Chrono Trigger est principalement l'œuvre de Yasunori Mitsuda.
+3|Quel dragon est l'antagoniste principal de The Elder Scrolls V : Skyrim ?|Alduin|Paarthurnax|Odahviing|Durnehviir|Alduin, le Dévoreur de mondes, est l'antagoniste principal de Skyrim.
+3|Comment s'appelle la ville sous-marine de BioShock ?|Rapture|Columbia|City 17|Raccoon City|BioShock se déroule dans la ville sous-marine de Rapture.
+3|De quel abri sort le héros de Fallout 3 ?|Abri 101|Abri 13|Abri 111|Abri 76|Le héros de Fallout 3 grandit dans l'Abri 101.
+3|Quel est le nom complet du héros de la série The Witcher ?|Geralt de Riv|Geralt de Kaer Morhen|Geralt de Temeria|Geralt de Velen|Le héros de The Witcher s'appelle Geralt de Riv.
+3|Qui est le boss final de Street Fighter II dans sa version occidentale ?|M. Bison|Sagat|Vega|Balrog|Dans la version occidentale de Street Fighter II, le boss final est M. Bison.
+3|En quelle année le premier Mortal Kombat est-il sorti en arcade ?|1992|1990|1994|1996|Mortal Kombat est sorti en arcade en 1992.
+3|Quel studio a développé le premier Tomb Raider ?|Core Design|Crystal Dynamics|Eidos Montréal|Naughty Dog|Le premier Tomb Raider a été développé par Core Design.
+3|Quel studio développe la série Gran Turismo ?|Polyphony Digital|Turn 10 Studios|Codemasters|Evolution Studios|Gran Turismo est développé par Polyphony Digital.
+3|Qui a créé la série Metroid avec Gunpei Yokoi ?|Yoshio Sakamoto|Shigeru Miyamoto|Masahiro Sakurai|Satoshi Tajiri|Yoshio Sakamoto a co-créé Metroid.
+3|Quel studio a développé Disco Elysium ?|ZA/UM|Obsidian Entertainment|Larian Studios|inXile Entertainment|Disco Elysium a été développé par ZA/UM.
+3|Qui a composé la musique de Undertale ?|Toby Fox|Austin Wintory|Darren Korb|Grant Kirkhope|Toby Fox a composé la musique d'Undertale.
+3|Quel jeu de 2011 a popularisé le genre roguelike moderne avec un enfant dans une cave ?|The Binding of Isaac|Spelunky|FTL: Faster Than Light|Rogue Legacy|The Binding of Isaac est sorti en 2011.
+3|Qui a créé le jeu Spelunky ?|Derek Yu|Edmund McMillen|Jonathan Blow|Phil Fish|Spelunky a été créé par Derek Yu.
+3|Quel studio a développé Outer Wilds ?|Mobius Digital|Giant Squid|Hello Games|ZA/UM|Outer Wilds a été développé par Mobius Digital.
+3|Dans quel jeu explore-t-on une boucle temporelle de 22 minutes dans un système solaire ?|Outer Wilds|Returnal|Deathloop|Prey|Outer Wilds repose sur une boucle de 22 minutes.
+3|Qui a créé le jeu Braid ?|Jonathan Blow|Phil Fish|Derek Yu|Edmund McMillen|Braid a été créé par Jonathan Blow.
+3|Quel studio a développé Hades ?|Supergiant Games|Team Cherry|Moon Studios|Hazelight Studios|Hades a été développé par Supergiant Games.
+4|Qui a caché le célèbre easter egg de son nom dans Adventure sur Atari 2600 ?|Warren Robinett|Howard Scott Warshaw|David Crane|Larry Kaplan|Warren Robinett a caché son nom dans Adventure.
+4|Qui a programmé le jeu E.T. l'extra-terrestre sur Atari 2600 ?|Howard Scott Warshaw|Warren Robinett|Tod Frye|Rob Fulop|E.T. sur Atari 2600 a été programmé par Howard Scott Warshaw.
+4|En quelle année Computer Space, premier jeu d'arcade commercialisé, est-il sorti ?|1971|1969|1972|1973|Computer Space est sorti en 1971.
+4|Qui a inventé le prototype Brown Box, ancêtre de la Magnavox Odyssey ?|Ralph Baer|Nolan Bushnell|Ted Dabney|Steve Russell|Le Brown Box a été inventé par Ralph Baer.
+4|Qui a co-créé la série King's Quest ?|Roberta Williams|Jane Jensen|Al Lowe|Ron Gilbert|King's Quest a été co-créé par Roberta Williams.
+4|Sous quel pseudonyme Richard Garriott apparaît-il dans la série Ultima ?|Lord British|Lord Blackthorn|Avatar|Mondain|Richard Garriott incarne Lord British dans Ultima.
+4|Quelle société a développé Zork ?|Infocom|Sierra On-Line|LucasArts|Origin Systems|Zork a été développé par Infocom.
+4|Dans Metal Gear Solid, quel boss prétend lire la carte mémoire du joueur ?|Psycho Mantis|Sniper Wolf|Revolver Ocelot|Vulcan Raven|Psycho Mantis prétend lire les pensées du joueur via sa carte mémoire.
+4|Quel est le nom de famille d'Aerith dans Final Fantasy VII ?|Gainsborough|Lockhart|Strife|Wallace|Aerith s'appelle Aerith Gainsborough.
+4|Quel est le matricule de Robo dans Chrono Trigger ?|R-66Y|R-64Y|R-99Y|R-01Y|Robo porte le matricule R-66Y.
+4|Dans quelle ville vit Ness au début d'EarthBound ?|Onett|Twoson|Threed|Fourside|Ness vit à Onett au début d'EarthBound.
+4|Sur quelle planète se déroule Super Metroid ?|Zebes|Tallon IV|SR388|Aether|Super Metroid se déroule sur la planète Zebes.
+4|En quelle année le jeu d'arcade Donkey Kong est-il sorti ?|1981|1979|1983|1985|Donkey Kong est sorti en arcade en 1981.
+4|Quel était le nom de code de la console GameCube pendant son développement ?|Dolphin|Revolution|Project Reality|Atlantis|La GameCube était développée sous le nom de code Dolphin.
+4|Quelle est la fréquence codec de Meryl Silverburgh dans Metal Gear Solid ?|140.15|140.85|141.12|140.48|La fréquence codec de Meryl est 140.15.
+4|Dans quelle discipline Gordon Freeman possède-t-il un doctorat dans Half-Life ?|Physique théorique|Chimie organique|Biologie moléculaire|Informatique|Gordon Freeman est docteur en physique théorique.
+4|Qui prête sa voix à GLaDOS dans Portal ?|Ellen McLain|Jennifer Hale|Tara Strong|Laura Bailey|Ellen McLain est la voix de GLaDOS.
+4|Qui a dirigé Demon's Souls et Dark Souls ?|Hidetaka Miyazaki|Fumito Ueda|Yoko Taro|Shinji Mikami|Hidetaka Miyazaki a dirigé Demon's Souls et Dark Souls.
+4|Quel est le nom du fouet de Simon Belmont dans Castlevania ?|Vampire Killer|Morning Star|Alucard Spear|Holy Whip|Le fouet de Simon Belmont s'appelle Vampire Killer.
+4|Quel personnage de Street Fighter II est un lutteur russe spécialiste du corps à corps ?|Zangief|Blanka|Dhalsim|E. Honda|Zangief est le lutteur russe de Street Fighter II.
+4|Dans The Legend of Zelda: Ocarina of Time, quel chant permet de se téléporter au Temple du Temps ?|Prélude de la Lumière|Menuet de la Forêt|Boléro du Feu|Sérénade de l'Eau|Le Prélude de la Lumière mène au Temple du Temps.
+4|Quel Pokémon légendaire est associé au temps dans Pokémon Diamant ?|Dialga|Palkia|Giratina|Arceus|Dialga est le Pokémon légendaire du temps.
+4|Quel compositeur a créé le thème principal de Tetris, adapté d'une chanson folklorique russe ?|Hirokazu Tanaka|Koji Kondo|Nobuo Uematsu|Yuzo Koshiro|Hirokazu Tanaka a arrangé Korobeïniki pour Tetris sur Game Boy.
+4|Qui a créé le personnage de Samus Aran ?|Makoto Kano|Yoshio Sakamoto|Gunpei Yokoi|Hiroji Kiyotake|Samus Aran a été créée par Makoto Kano.
+5|Qui a conçu le jeu d'arcade Pong pour Atari ?|Allan Alcorn|Nolan Bushnell|Ted Dabney|Steve Wozniak|Allan Alcorn a conçu Pong pour Atari.
+5|Qui a créé Space Invaders ?|Tomohiro Nishikado|Tōru Iwatani|Shigeru Miyamoto|Yū Suzuki|Tomohiro Nishikado a créé Space Invaders pour Taito.
+5|Qui a composé la musique de la série Dragon Quest depuis le premier épisode ?|Koichi Sugiyama|Nobuo Uematsu|Yasunori Mitsuda|Hiroki Kikuta|Koichi Sugiyama a composé la musique de Dragon Quest.
+5|Qui a créé la série Mother, connue hors du Japon sous le nom EarthBound ?|Shigesato Itoi|Hironobu Sakaguchi|Yuji Horii|Masahiro Sakurai|Shigesato Itoi est le créateur de la série Mother.
+5|Qui a dirigé Ico et Shadow of the Colossus ?|Fumito Ueda|Hidetaka Miyazaki|Genki Kawamura|Keiichiro Toyama|Fumito Ueda a dirigé Ico et Shadow of the Colossus.
+5|Qui a dirigé Shenmue ?|Yū Suzuki|Toshihiro Nagoshi|Yuji Naka|Yuichiro Tanaka|Yū Suzuki a dirigé Shenmue pour Sega.
+5|Qui a créé la série Ultima ?|Richard Garriott|Richard Garner|Ken Williams|Roberta Williams|Richard Garriott, alias Lord British, a créé Ultima.
+5|Quel programmeur est célèbre pour le moteur 3D de Doom ?|John Carmack|John Romero|Tim Sweeney|Ken Silverman|John Carmack a programmé le moteur de Doom.
+5|Qui a conçu The Secret of Monkey Island ?|Ron Gilbert|Tim Schafer|Dave Grossman|Steve Purcell|Ron Gilbert a conçu The Secret of Monkey Island.
+5|Qui a créé Prince of Persia ?|Jordan Mechner|Éric Chahi|Michel Ancel|Frédérick Raynal|Jordan Mechner a créé Prince of Persia.
+5|Qui a créé Another World ?|Éric Chahi|Jordan Mechner|Paul Cuisset|Bruno Bonnell|Éric Chahi a créé Another World.
+5|Qui a créé Rayman ?|Michel Ancel|Frédérick Raynal|Yves Guillemot|Serge Hascoët|Michel Ancel a créé Rayman.
+5|Quels frères ont créé Myst ?|Robyn Miller et Rand Miller|John Carmack et John Romero|David Crane et Garry Kitchen|Richard Garriott et Robert Garriott|Myst a été créé par Robyn Miller et Rand Miller.
+5|Qui a créé le jeu Elite avec Ian Bell ?|David Braben|Peter Molyneux|Jeff Minter|Matthew Smith|Elite a été créé par David Braben et Ian Bell.
+5|Quel studio a développé le premier Lemmings ?|DMA Design|Bullfrog Productions|Bitmap Brothers|Team17|Lemmings a été développé par DMA Design.
+5|Qui a créé Worms ?|Andy Davidson|Martyn Brown|David Perry|Jon Hare|Andy Davidson a créé Worms.
+5|Qui a fondé le studio Looking Glass, connu pour Ultima Underworld et Thief ?|Paul Neurath|Warren Spector|Doug Church|Ken Levine|Paul Neurath a fondé Looking Glass Technologies.
+5|Quel jeu de 1978 a popularisé le genre du shoot them up à défilement vertical ?|Space Invaders|Galaxian|Asteroids|Defender|Space Invaders a lancé la vague des jeux de tir d'arcade.
+5|Qui a créé le langage de programmation BASIC, utilisé par de nombreux micro-ordinateurs des années 1980 ?|John Kemeny et Thomas Kurtz|Dennis Ritchie et Ken Thompson|Bjarne Stroustrup|James Gosling|Le BASIC a été créé par John Kemeny et Thomas Kurtz.
+5|Quel studio japonais a développé le jeu d'arcade Galaga ?|Namco|Taito|Konami|Irem|Galaga a été développé par Namco.`};
+const CATS={manga:['Manga animé','#ff5fb8','livre'],sport:['Sport','#ff7a3c','ballon'],astro:['Astronomie','#5aa8ff','fusee'],histoire:['Histoire','#ffb22e','chateau'],cinema:['Cinéma','#b06bff','clap'],devinette:['Devinette','#2fd08a','devine'],foot:['Foot','#22c55e','ballon'],geo:['Géographie','#38bdf8','globe'],animaux:['Animaux','#f59e0b','patte'],musique:['Musique','#e879f9','note'],jeux:['Jeux vidéo','#22d3ee','manette']},THEMES=Object.keys(CATS);
 let QFAUX;const NIV=['','Simple','Moyenne','Dure','Extra dure','Champion'],QUESTIONS=[];
 {const net=t=>t.toLowerCase().replace(/^(l’|le |la |les |un |une |des |du )/,'');
 for(const c of THEMES){let sub='',tpl=null,gr=null,n=0;for(const l of BRUTES[c].split('\n')){if(l[0]=='#'){const p=l.slice(1).split('|');sub=p[0];tpl=p.length>1?p.slice(1):null;gr={rep:[]};continue}
@@ -2592,7 +2798,11 @@ function indice(q,choix,b){const bon=choix[b],F=choix.filter((_,i)=>i!=b),num=t=
 let pause=false,phase='',phT=0,now=0,manche=0,numQ=0,totalQ=0,testing=false;
 const people=new Map;
 const PV=['joker','bouclier','vol','double','gel'];
-function person(id,name,demo){let p=people.get(id);if(!p){p={id,name:String(name||id).slice(0,24),ptsM:0,ptsS:0,serie:0,serieM:0,serieMax:0,bons:0,reps:0,derQ:-99,rang:-1,fleche:0,gain:0,en:0,offert:0,use:{},volQ:-99,volee:-99,bouclier:false,x2:false,gel:null,plein:false,tS:0,tN:0,tit:0,seau:BAR.reserve,seauT:now,demo:!!demo,test:testing};people.set(id,p)}if(!testing)p.test=false;p.seen=now;return p}
+const avCache=new Map,avEchecs=new Set;
+const urlAvatar=v=>{try{const u=new URL(String(v||''));return u.protocol=='https:'&&u.href.length<600?u.href:''}catch{return ''}};
+const avatarDe=(u,d={})=>{const c=[u?.profilePictureUrl,u?.profile_picture_url,u?.profilePicUrl,u?.avatarUrl,u?.avatar_url,u?.avatar,u?.pictureUrl,u?.picture,d.profilePictureUrl,d.avatarUrl,d.avatar];for(const v of c){const a=urlAvatar(Array.isArray(v)?(v[0]?.url||v[0]?.thumbUrl||v[0]):v?.url||v?.thumbUrl||v);if(a)return a}const l=u?.profilePicture?.urlList||u?.avatarThumb?.urlList||u?.avatarMedium?.urlList;return urlAvatar(l?.[0]||'')};
+function avatarEl(p,cls=''){const nom=String(p?.name||'?'),e=el('span','ava '+cls);let h=0;for(const c of nom)h=(h*31+c.charCodeAt(0))%360;e.style.background='hsl('+h+' 75% 42%)';e.textContent=(nom.replace(/^Joueur /,'J').match(/[A-Za-zÀ-ÿ0-9]/g)||['?']).slice(0,2).join('');const url=p?.avatar;if(url&&!avEchecs.has(url)){const im=document.createElement('img');im.alt='';im.loading='lazy';im.decoding='async';im.referrerPolicy='no-referrer';im.onerror=()=>{avEchecs.add(url);if(avEchecs.size>200)avEchecs.clear();im.remove()};im.src=url;e.append(im)}return e}
+function person(id,name,demo,url){let p=people.get(id);if(!p){p={id,name:String(name||id).slice(0,24),ptsM:0,ptsS:0,serie:0,serieM:0,serieMax:0,bons:0,reps:0,derQ:-99,rang:-1,fleche:0,gain:0,en:0,offert:0,use:{},volQ:-99,volee:-99,bouclier:false,x2:false,gel:null,plein:false,tS:0,tN:0,tit:0,seau:BAR.reserve,seauT:now,demo:!!demo,test:testing};people.set(id,p)}if(!testing)p.test=false;const av=urlAvatar(url);if(av&&!bloque(id)&&!bloque(p.name)){p.avatar=av;avCache.set(id,av);if(avCache.size>120)avCache.delete(avCache.keys().next().value)}else if(!p.avatar&&avCache.has(id))p.avatar=avCache.get(id);p.seen=now;return p}
 /* FILTRE-DEBUT */
 const sansAccent = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/œ/g, 'oe').replace(/[’`]/g, "'");
 const HOMOGLYPHES = { 'а': 'a', 'е': 'e', 'о': 'o', 'р': 'p', 'с': 'c', 'х': 'x', 'у': 'y', 'і': 'i', 'ї': 'i', 'ј': 'j', 'ѕ': 's', 'һ': 'h', 'к': 'k', 'м': 'm', 'н': 'h', 'т': 't', 'в': 'b', 'α': 'a', 'ε': 'e', 'ο': 'o', 'ρ': 'p', 'τ': 't', 'χ': 'x', 'ι': 'i', 'κ': 'k', 'ν': 'v', 'υ': 'u', 'ω': 'w', 'ß': 'ss', 'æ': 'ae', 'œ': 'oe', 'ø': 'o', 'đ': 'd', 'ł': 'l', 'þ': 'th', 'ð': 'd', 'ı': 'i', 'ŋ': 'n', 'ƒ': 'f', 'ʃ': 's', 'ʒ': 'z', 'ɑ': 'a' };
@@ -2867,10 +3077,11 @@ function repondre(p,i){p.seen=now;const l=LET[i];
  if(phase=='revele'){puce(p.name,'trop tard, prochaine question !');tardRec={p,t:now,g:'tard'};return'tard'}
  puce(p.name,'attends la question !');tardRec={p,t:now,g:'horsjeu'};return'attente'}
 // Le message arrive déjà réduit à une lettre, un pouvoir, un thème ou une intention.
-function chat(id,name,msg,url,demo){const w=motsCles(msg);if(!w)return false;if(/^t(10|[1-9])$/.test(w)&&phase!='vote')return false;const I=identite(id,name);if(!I)return false;const p=person(I[0],I[1],demo);let a='';
- for(const m of w.split(' ')){if(/^[abcd]$/.test(m))a=repondre(p,'abcd'.indexOf(m));else if(/^t(10|[1-9])$/.test(m))a=voterTheme(p,+m.slice(1)-1);else if(PV.includes(m))a=pouvoir(p,m);else if(m=='flou'){puce(p.name,'choisis une seule lettre');dire('flou',{n:p},2,4);a='flou'}else if(!(a&&/salut|merci|bravo/.test(m)))intention(p,m)}return a||true}
-let intT=new Map;
-function intention(p,k){const c=p.id+k;if(now-(intT.get(c)??-99)<40)return;intT.set(c,now);if(intT.size>800)intT.clear();dire('i_'+k,{n:p,x:milliers(p.ptsS)},2,7)}
+function chat(id,name,msg,url,demo){const w=motsCles(msg);if(!w)return false;if(/^t(11|10|[1-9])$/.test(w)&&phase!='vote')return false;const I=identite(id,name);if(!I)return false;const p=person(I[0],I[1],demo,bloque(id)||bloque(name)?'':url);let a='';
+ for(const m of w.split(' ')){if(/^[abcd]$/.test(m))a=repondre(p,'abcd'.indexOf(m));else if(/^t(11|10|[1-9])$/.test(m))a=voterTheme(p,+m.slice(1)-1);else if(PV.includes(m))a=pouvoir(p,m);else if(m=='flou'){puce(p.name,'choisis une seule lettre');dire('flou',{n:p},2,4);a='flou'}else if(!(a&&/salut|merci|bravo/.test(m)))intention(p,m)}return a||true}
+let intT=new Map,attenteSociale=[],aurevoirT=-9999;
+function voixSociale(g,x){if(phase=='question'||phase=='revele'){if(attenteSociale.length<6)attenteSociale.push([g,x]);return}dire(g,x,5,20)}
+function intention(p,k){const c=p.id+k;if(k=='aurevoir'){if(now-(intT.get(c)??-9999)<120||now-aurevoirT<10)return;intT.set(c,now);aurevoirT=now;annonce('aurevoir',{n:p},5);voixSociale('i_aurevoir',{n:p});return}if(now-(intT.get(c)??-99)<40)return;intT.set(c,now);if(intT.size>800)intT.clear();dire('i_'+k,{n:p,x:milliers(p.ptsS)},2,7)}
 
 /* ---------- énergie et pouvoirs ---------- */
 const NOMPV={joker:'Joker',bouclier:'Bouclier',vol:'Vol de points',double:'Double perso',gel:'Chrono gelé'},actifPv=k=>S.energie&&{joker:S.jokers>0,bouclier:S.bouclier,vol:S.vol,double:S.pvDouble,gel:S.pvGel}[k],maxPv=k=>k=='joker'?S.jokers:BAR.max[k],coutMin=()=>Math.min(...PV.filter(actifPv).map(k=>BAR.cout[k]),999);
@@ -2895,7 +3106,7 @@ function pouvoir(p,k){if(!actifPv(k))return refus(p,'nonPouvoir',NOMPV[k]+' : d�
 /* ---------- tapotages : la cagnotte du public, en points fictifs ---------- */
 let heartsTot=0,tapM=0,cagnotte=0,palier=0,coeurT=0;
 const palierPlein=()=>palier>=BAR.paliers.length;
-function like(id,name,url,n){const I=identite(id,name);if(!I)return false;n=clamp(Math.floor(Number(n))||1,1,10000);const p=person(I[0],I[1]);p.seau=Math.min(BAR.reserve,p.seau+(now-p.seauT)*BAR.parS);p.seauT=now;const ok=Math.min(n,Math.floor(p.seau));p.seau-=ok;heartsTot+=n;tapM+=ok;
+function like(id,name,url,n){const I=identite(id,name);if(!I)return false;if(bloque(id)||bloque(name))url='';n=clamp(Math.floor(Number(n))||1,1,10000);const p=person(I[0],I[1],false,url);p.seau=Math.min(BAR.reserve,p.seau+(now-p.seauT)*BAR.parS);p.seauT=now;const ok=Math.min(n,Math.floor(p.seau));p.seau-=ok;heartsTot+=n;tapM+=ok;
  if(now-coeurT>.15){coeurT=now;for(let k=0;k<(Q==2?2:Q==1?1:0)&&fx.length<90;k++)fx.push({k:'coeur',x:60+R()*640,y:basJeu,vx:(R()-.5)*50,vy:-190-R()*130,t:0,d:1.3,s:9+R()*8,c:pick(['#ff4f86','#ffd21a','#ff8ac0'])})}
  if(S.cagnotte){cagnotte+=ok;if(!palierPlein()){const b=BAR.paliers[palier],a=palier?BAR.paliers[palier-1]:0;if(tapM-ok<a+(b-a)*.6&&tapM>=a+(b-a)*.6)dire('jauge',{},2,5)}}return true}
 function cagnotteTick(){if(!S.cagnotte||palierPlein()||tapM<BAR.paliers[palier]||/podium|general|accueil|vote/.test(phase))return;palier++;const L=presents(),d=S.palierBonus=='double'||!S.energie;if(d)doubleN=Math.min(3,doubleN+1);else for(const p of L)energie(p,BAR.enPalier);
@@ -2903,7 +3114,7 @@ function cagnotteTick(){if(!S.cagnotte||palierPlein()||tapM<BAR.paliers[palier]|
 
 /* ---------- cadeaux, abonnés ---------- */
 function giftTier(g){const num=v=>{v=Number(v);return Number.isFinite(v)&&v>0?Math.min(v,1e9):0};const t=num(g?.totalDiamondCount)||num(g?.diamondCount??g?.giftValue??g?.value??g?.coins??g?.coinCount)*(num(g?.repeatCount??g?.count??g?.quantity)||1);return{total:t,niv:t>=500?3:t>=50?2:1}}
-function gift(id,name,url,g,deja=0){const I=identite(id,name);if(!I)return false;const p=person(I[0],I[1]),{niv}=giftTier(g);if(deja>=niv)return false;const ok=S.effCadeaux&&S.energie;let gq='cadeau';
+function gift(id,name,url,g,deja=0){const I=identite(id,name);if(!I)return false;const p=person(I[0],I[1],false,bloque(id)||bloque(name)?'':url),{niv}=giftTier(g);if(deja>=niv)return false;const ok=S.effCadeaux&&S.energie;let gq='cadeau';
  if(ok){if(niv==1){energie(p,BAR.enCadeau);gq='cadeau1'}else{p.offert=Math.min(BAR.offerts,p.offert+(niv==3?2:1)-(deja>1?1:0));gq='cadeau'+niv}}
  annonce(gq,{n:p,x:BAR.enCadeau},6,niv);son('cadeau');for(let i=0,n=[4,10,18][Q]*niv/2;i<n&&fx.length<90;i++)fx.push({k:'etoile',x:380+(R()-.5)*500,y:hautJeu+R()*60,vx:(R()-.5)*200,vy:-60+R()*260,gr:200,t:0,d:1.5,s:8+R()*11,r:R()*6,vr:6,c:pick(['#ffe15c','#ff4fd8','#5ad8ff','#fff'])});dire('cadeau'+niv,{n:p},5,20);majClassement();return true}
 const series=new Map;
@@ -2915,7 +3126,7 @@ function giftEvent(id,name,url,d){
 function paySerie(cle,x,fin){const niv=giftTier(x.d).niv;if(niv>x.paye){const a=x.paye;x.paye=niv;gift(x.id,x.name,x.url,x.d,a)}x.clos=true;if(fin&&!x.serie)series.delete(cle)}
 function seriesTick(){for(const[c,x]of series){const age=now-x.t;if(!x.clos&&age>8)paySerie(c,x,false);else if(x.clos&&age>60)series.delete(c)}}
 const abonnes=new Set;
-function follow(id,name){if(abonnes.has(id))return false;const I=identite(id,name);if(!I)return false;abonnes.add(id);if(abonnes.size>5000)abonnes.delete(abonnes.values().next().value);const p=person(I[0],I[1]);if(S.follow)p.ptsS+=BAR.abo;annonce(S.follow?'abonne':'abonne0',{n:p,x:BAR.abo},6);son('abonne');dire('abonne',{n:p,x:S.follow?BAR.abo:undefined},5,25);return true}
+function follow(id,name,url){if(abonnes.has(id))return false;const I=identite(id,name);if(!I)return false;abonnes.add(id);if(abonnes.size>5000)abonnes.delete(abonnes.values().next().value);const p=person(I[0],I[1],false,bloque(id)||bloque(name)?'':url);if(S.follow)p.ptsS+=BAR.abo;annonce(S.follow?'abonne':'abonne0',{n:p,x:BAR.abo},6);son('abonne');voixSociale('abonne',{n:p,x:S.follow?BAR.abo:undefined});return true}
 
 /* ---------- révélation : points, séries, classement ---------- */
 let bilan=null,suites=[];
@@ -2952,7 +3163,7 @@ let compteDit=false,indiceDit=0,ticN=0;
 const DUR={accueil:8,annonce:3,podium:15,general:()=>classeS().length>20?16:9,vote:14},du=p=>typeof DUR[p]=='function'?DUR[p]():DUR[p];
 function majLancer(){const b=$('#lancer');if(b)b.textContent=S.autoStart?'▶ Lancer maintenant':(manche>1?'▶ Relancer la partie':'▶ Lancer la partie')}
 function lancerPartie(){if(phase!='accueil'||pause)return false;setPhase('annonce');return true}
-function setPhase(p){phase=p;phT=0;first=true;$('#stage').dataset.phase=p;compteDit=false;ticN=0;suites=[];
+function setPhase(p){phase=p;phT=0;if(p!='question'&&p!='revele'&&typeof attenteSociale!='undefined'&&attenteSociale.length){const L=attenteSociale.splice(0);setTimeout(()=>{for(const[g,x]of L)dire(g,x,5,20)},600)}first=true;$('#stage').dataset.phase=p;compteDit=false;ticN=0;suites=[];
  if(p=='accueil'){manche++;numQ=0;tapM=0;palier=0;for(const x of people.values())Object.assign(x,{ptsM:0,serieM:0,gain:0,fleche:0,rang:-1,use:{},bouclier:false,x2:false,gel:null});leader=null;dernier=null;menage();renderAccueil();majLancer();if(champ&&visible(champ)){dire('defense',{n:champ},6,6);annonce('champion',{n:champ},4);if(!S.autoStart)dire('attente',{},5,8)}else dire(!S.autoStart?'attente':manche>1&&R()<.5?'rejouer':'accueil',{},6,6)}
  if(p=='annonce'){numQ++;totalQ++;repRec=[];dejaRec=[];tardRec=null;reps=new Map;compteur=[0,0,0,0];for(const x of people.values()){x.gain=0;x.fleche=0}
   x2=false;eclair=false;depuisEclair++;const f={non:0,parfois:.22,souvent:.45}[S.eclair];if(doubleN>0){doubleN--;x2=true}else if(numQ>1&&depuisEclair>2&&R()<f){eclair=x2=true;depuisEclair=0}
@@ -2961,7 +3172,7 @@ function setPhase(p){phase=p;phT=0;first=true;$('#stage').dataset.phase=p;compte
   dire(e?'epuise':eclair?'eclair':x2?'double':numQ==S.nbQ?'derniere':'annonce',{x:numQ,c:CATS[question.cat][0]},6,3);if(eclair)annonce('eclair',{},6);if(question.niv>=5){annonce('champion',{},6);dire('champion',{},5,4)}else if(question.niv==4){annonce('niveau',{c:NIV[4]},5);dire('niveau',{c:NIV[4]},4,4)}}
  if(p=='question'){indiceDit=0;dire('lire',{z:question.q},6,5)}
  if(p=='revele'){reveler();renderRevele();dire('revele',{l:LET[question.bonne],r:question.choix[question.bonne]},6,5)}
- if(p=='podium'){const C=classeM(),av=champ;champ=C[0]||null;if(champ){histo.push([manche,champ.id,champ.name,champ.ptsM,champ.demo||champ.test]);if(histo.length>6)histo.shift();garder4h()}renderPodium(C);son('podium');confettis(200);reagir('excite',4,'mains');dire('podium',{},6,5);suites=C.length?[['gagnant',{n:C[0],x:milliers(C[0].ptsM)}],...(C[2]?[['places',{n:C[1],m:C[2]}]]:[])]:[['podvide']]}
+ if(p=='podium'){const C=classeM(),av=champ;champ=C[0]||null;if(champ){histo.push([manche,champ.id,champ.name,champ.ptsM,champ.demo||champ.test,champ.avatar||'']);if(histo.length>6)histo.shift();garder4h()}renderPodium(C);son('podium');confettis(200);reagir('excite',4,'mains');dire('podium',{},6,5);suites=C.length?[['gagnant',{n:C[0],x:milliers(C[0].ptsM)}],...(C[2]?[['places',{n:C[1],m:C[2]}]]:[])]:[['podvide']]}
  if(p=='general'){renderGeneral();dire('general',{},6,5);suites=[['rejouer']]}
  if(p=='vote'){votesT=new Map;majVoteT();dire('themes',{},6,6);suites=[]}
  majConsigne();majClassement();hud()}
@@ -2974,14 +3185,14 @@ function step(dt){now+=dt;phT+=dt;if(series.size)seriesTick();cagnotteTick();if(
  else if(phase=='revele'){if(phT>S.dRevele)setPhase(numQ>=S.nbQ?'podium':'annonce')}
  else if(phase=='accueil'){if(S.autoStart&&phT>du(phase))setPhase('annonce')}
  else if(phT>du(phase))setPhase(apres(phase));
- accrocheTick(dt);
+ accrocheTick(dt);rappelTick(dt);
  for(let i=fx.length;i--;){const p=fx[i];p.t+=dt;if(p.t>p.d){fx[i]=fx[fx.length-1];fx.pop();continue}if(p.t<0)continue;p.x+=(p.vx||0)*dt;p.y+=(p.vy||0)*dt;if(p.gr)p.vy+=p.gr*dt;if(p.vr)p.r+=p.vr*dt}}
 
 /* ---------- annonces façon TV ----------
    Toujours sur la barre du haut : jamais sur la question, les réponses, la consigne ou le podium. File par priorité, 25 s de vie. */
-const AP={
- accroche:[['NOUVEAU ICI ?','Tape A, B, C ou D : gratuit, et ça compte'],['UNE LETTRE SUFFIT','Une bonne réponse, et tu entres au classement'],['QUI OSE ?','Série de 5 : bonus maximum en vue'],['TA PLACE EST LIBRE','Le prochain numéro 1, c’est peut-être toi'],['VITE ET BIEN','Plus tu réponds tôt, plus tu marques'],['ZÉRO RISQUE','On ne perd jamais de points en se trompant'],['POUVOIRS GRATUITS','Réponds, gagne de l’énergie, tape « bouclier »'],['LE PUBLIC COMPTE','Tapotez : la cagnotte récompense tout le monde'],['JOUEZ EN FAMILLE','Dix thèmes, du manga à la musique'],['PREMIÈRE FOIS ?','Regarde la question, écris ta lettre']],
+const AP={  rappelTap:[['TAPOTEZ L’ÉCRAN !','La cagnotte monte : plus que {x} tapotages pour le palier'],['VOS CŒURS COMPTENT','Tapotez : le prochain palier récompense tout le monde'],['ON TAPOTE !','Plus que {x} pour débloquer le bonus de la cagnotte'],['LA CAGNOTTE VOUS ATTEND','Chaque tapotage rapproche le palier à {z}'],['DOIGTS EN ACTION !','Tapotez l’écran, le bonus est pour tous les joueurs']],  rappelAbo:[['ABONNEZ-VOUS !','Retrouvez le quiz et gagnez {x} points de bienvenue'],['NOUVEAU ICI ?','Abonne-toi, Hugo t’accueille par ton nom'],['REJOINS LA BANDE','Un abonnement et {x} points offerts pour commencer'],['NE RATE PAS LA SUITE','Abonne-toi pour retrouver les prochaines manches'],['BIENVENUE CHEZ VOUS','Abonnez-vous, la place au classement vous attend']],  rappelPartage:[['PARTAGEZ LE LIVE !','Invitez un ami, le quiz est meilleur à plusieurs'],['QUI DÉFIEZ-VOUS ?','Partagez le live à quelqu’un de fort en quiz'],['PLUS ON EST DE CERVEAUX…','Partagez, la manche suivante va être serrée'],['FAITES TOURNER !','Un partage, et vos amis entrent dans la partie'],['AMENEZ VOTRE ÉQUIPE','Partagez le live, le podium n’attend pas']],  accroche:[['NOUVEAU ICI ?','Tape A, B, C ou D : gratuit, et ça compte'],['UNE LETTRE SUFFIT','Une bonne réponse, et tu entres au classement'],['QUI OSE ?','Série de 5 : bonus maximum en vue'],['TA PLACE EST LIBRE','Le prochain numéro 1, c’est peut-être toi'],['VITE ET BIEN','Plus tu réponds tôt, plus tu marques'],['ZÉRO RISQUE','On ne perd jamais de points en se trompant'],['POUVOIRS GRATUITS','Réponds, gagne de l’énergie, tape « bouclier »'],['LE PUBLIC COMPTE','Tapotez : la cagnotte récompense tout le monde'],['JOUEZ EN FAMILLE','Onze thèmes, du manga aux jeux vidéo'],['PREMIÈRE FOIS ?','Regarde la question, écris ta lettre']],
  suspense:[['LE CHRONO TOURNE','Il reste de la place au classement'],['ALORS, QUELLE LETTRE ?','A, B, C ou D'],['ENCORE LE TEMPS','Ta première idée est souvent la bonne'],['QUI SERA LE PREMIER ?','Aucune réponse pour l’instant']],
+ aurevoir:[['AU REVOIR {n} !','À bientôt sur le plateau'],['BONNE NUIT {n} !','Merci d’avoir joué avec nous'],['À BIENTÔT {n} !','Reviens vite tenter le podium'],['MERCI {n} !','Bonne soirée, à la prochaine manche']],
  nouveau:[['BIENVENUE {n}','Première réponse : c’est parti !'],['{n} ENTRE EN JEU','Un cerveau de plus sur le plateau'],['ON ACCUEILLE {n}','Bonne chance !']],
  arrivee:[['BIENVENUE {n} !','Plus que {x} s : tape A, B, C ou D'],['{n} ARRIVE !','{x} secondes pour répondre']],
  niveau:[['NIVEAU {c}','Les points valent plus cher']],champion:[['QUESTION CHAMPION','Points triplés pour les bons']],
@@ -2998,26 +3209,46 @@ const AP={
  abonne:[['BIENVENUE {n} !','Nouvel abonné : +{x} points de session']],abonne0:[['BIENVENUE {n} !','Merci pour l’abonnement']],
  cadeau:[['MERCI {n} !','Tout le plateau applaudit']],cadeau1:[['MERCI {n} !','+{x} d’énergie'],['{n} FAIT PLAISIR','+{x} d’énergie, merci !']],cadeau2:[['MERCI {n} !','1 pouvoir offert : joker, bouclier ou vol']],cadeau3:[['ÉNORME MERCI {n} !','2 pouvoirs offerts : joker, bouclier ou vol']],
  theme:[['THÈME CHOISI : {c}','{x} % des votes du public'],['{c} L’EMPORTE','{x} % des votes']],melange:[['GRAND MÉLANGE','Tous les thèmes sont en jeu']]};
-const ICAN={cadeau:'cadeau',cadeau1:'cadeau',cadeau2:'cadeau',cadeau3:'cadeau',abonne:'coeur',abonne0:'coeur',palier:'coeur',palierX2:'coeur',tete:'couronne',champion:'couronne',avantPodium:'coupe',titre:'coupe',serie:'flamme',danger:'flamme',eclair:'eclair',rapide:'eclair',pret:'eclair',pvBouclier:'bouclier',volRate:'bouclier'};
-let file=[],alCur=null,alT=0,annT=-99,annHist={},accT=6;
-const famille=g=>/^cadeau/.test(g)?'cadeau':/^abonne/.test(g)?'abonne':/^(pv|vol|pret)/.test(g)?'pouvoir':/^(palier|theme|melange)/.test(g)?'public':/^(serie|danger|eclair)/.test(g)?'feu':/^(tete|champion|titre|avantPodium)/.test(g)?'titre':'info';
-function annonce(g,x={},prio=3,niv){const L=AP[g];if(!L)return;const social=/^(cadeau|abonne)/.test(g);if(!S.annonces&&!social)return;const ec={calme:9,normale:4.5,bavarde:2}[S.freq];if(prio<4&&(file.length>1||now-annT<ec))return;
+const ICAN={rappelTap:'coeur',rappelAbo:'etoile',rappelPartage:'etoile',cadeau:'cadeau',cadeau1:'cadeau',cadeau2:'cadeau',cadeau3:'cadeau',abonne:'coeur',abonne0:'coeur',palier:'coeur',palierX2:'coeur',tete:'couronne',champion:'couronne',avantPodium:'coupe',titre:'coupe',serie:'flamme',danger:'flamme',eclair:'eclair',rapide:'eclair',pret:'eclair',pvBouclier:'bouclier',volRate:'bouclier'};
+let file=[],alCur=null,alT=0,alGap=0,alSeq=0,annT=-99,annHist={},accT=6;
+const famille=g=>/^cadeau/.test(g)?'cadeau':/^(abonne|rappelAbo)/.test(g)?'abonne':/^(rappelTap|rappelPartage)/.test(g)?'public':/^(pv|vol|pret)/.test(g)?'pouvoir':/^(palier|theme|melange)/.test(g)?'public':/^(serie|danger|eclair)/.test(g)?'feu':/^(tete|champion|titre|avantPodium)/.test(g)?'titre':'info';
+function annonce(g,x={},prio=3,niv){const L=AP[g];if(!L)return;const social=/^(cadeau|abonne|aurevoir)/.test(g);if(!S.annonces&&!social)return;const ec={calme:9,normale:4.5,bavarde:2}[S.freq];if(prio<4&&!/^rappel/.test(g)&&(file.length>1||now-annT<ec))return;
  let i=R()*L.length|0;if(L.length>1&&annHist[g]==i)i=(i+1)%L.length;annHist[g]=i;const n=v=>v&&v.name!=null?(bloque(v.name)?'Un joueur':v.name):v,f=t=>t.replace(/\{(\w)\}/g,(m,k)=>x[k]==null?'':n(x[k]));annCompte[g]=(annCompte[g]||0)+1;
- file.push({g,titre:f(L[i][0]),texte:f(L[i][1]),prio,niv,test:testing,at:now,ph:phase});file.sort((a,b)=>b.prio-a.prio);while(file.length>12)file.pop()}
+ file=file.filter(a=>a.g!=g||a.prio>prio);file.push({g,titre:f(L[i][0]),texte:f(L[i][1]),prio,niv,pers:x.n&&typeof x.n=='object'&&!bloque(x.n.name)?x.n:null,test:testing,at:now,ph:phase,seq:alSeq++});file.sort((a,b)=>b.prio-a.prio||a.seq-b.seq);while(file.length>8)file.pop()}
 const annCompte={};
 function finAlerte(){alCur=null;$('#alerte').hidden=true}
-function alerteTick(dt){file=file.filter(a=>now-a.at<(a.prio>5?25:7)&&(a.prio>4||a.ph==phase));if(alCur){if((alT-=dt)<=0)finAlerte();return}if(!file.length)return;const a=alCur=file.shift();annT=now;alT=file.length>2?1.9:a.prio>4?3.6:2.8;const e=$('#alerte');e.className=famille(a.g)+(a.niv?' n'+a.niv:'');$('#alerte em').replaceChildren(ico(ICAN[a.g]||'etoile'));txt($('#alerte b'),a.titre);txt($('#alerte span'),a.texte);e.hidden=false;const b=$('#alerte b');b.style.fontSize='';const w=b.parentNode.clientWidth;if(b.scrollWidth>w)b.style.fontSize=Math.max(55,Math.floor(100*w/b.scrollWidth))+'%';e.style.animation='none';void e.offsetWidth;e.style.animation=''}
+function alerteTick(dt){file=file.filter(a=>now-a.at<(a.prio>5?25:12)&&(a.prio>4||a.ph==phase));if(alCur){if((alT-=dt)<=0){finAlerte();alGap=.35}return}if(alGap>0){alGap-=dt;if(alGap>0)return}if(!file.length)return;const a=alCur=file.shift();annT=now;alT=file.length>2?1.9:a.prio>4?3.6:2.8;const e=$('#alerte');e.className=famille(a.g)+(a.niv?' n'+a.niv:'');$('#alerte em').replaceChildren(a.pers?avatarEl(a.pers,'grand'):ico(ICAN[a.g]||'etoile'));txt($('#alerte>div>b'),a.titre);txt($('#alerte>div>span'),a.texte);e.hidden=false;const b=$('#alerte>div>b');b.style.fontSize='';const w=b.parentNode.clientWidth;if(b.scrollWidth>w)b.style.fontSize=Math.max(55,Math.floor(100*w/b.scrollWidth))+'%';e.style.animation='none';void e.offsetWidth;e.style.animation=''}
 // Salle calme : une accroche de temps en temps, jamais pendant le podium.
-function accrocheTick(dt){if((accT-=dt)>0||file.length||alCur)return;accT={calme:24,normale:14,bavarde:9}[S.freq];if(/podium|general|vote/.test(phase))return;if(phase=='question'){if(!reps.size&&phT>4)annonce('suspense',{},3);else if(reps.size<4&&phT>5)annonce('accroche',{},3);return}annonce('accroche',{},3)}
+function accrocheTick(dt){if((accT-=dt)>0||file.length||alCur)return;accT={calme:18,normale:10,bavarde:7}[S.freq];if(/podium|general|vote/.test(phase))return;if(phase=='question'){if(!reps.size&&phT>4)annonce('suspense',{},3);else if(reps.size<4&&phT>5)annonce('accroche',{},3);return}annonce('accroche',{},3)}
+/* Rappels tapotage / abonnement / partage : voix + bandeau, en rotation.
+   Jamais pendant l'annonce ni la révélation, jamais par-dessus Hugo :
+   on attend que la file voix soit vide et un moment calme de la phase. */
+const RAPPEL_TYPES=[['rTap','rappelTap'],['rAbo','rappelAbo'],['rPartage','rappelPartage']];
+let rappelT=8,rappelI=0,rappelN=0;
+const rappelIntervalle=()=>({calme:75,normale:40,souvent:22}[S.rappels]||22);
+function rappelCalme(){if(pause||vxDit||vxFile.length||file.length||alCur)return false;
+ if(phase=='accueil')return phT>2.5;
+ if(phase=='question')return phT>6&&duree()-phT>6.5;
+ if(phase=='podium'||phase=='general')return phT>4&&!suites.length;
+ if(phase=='vote')return phT>3;
+ return false}
+function rappelTick(dt){if((rappelT-=dt)>0)return;
+ if(!rappelCalme()){rappelT=Math.min(rappelT+2.5,2.5);return}
+ const [g,b]=RAPPEL_TYPES[rappelI++%RAPPEL_TYPES.length];
+ const reste=palierPlein()?0:Math.max(0,BAR.paliers[palier]-tapM),cible=palierPlein()?tapM:BAR.paliers[palier];
+ const x=g=='rAbo'?BAR.abo:milliers(reste);
+ annonce(b,{x,z:milliers(cible)},3);
+ if(dire(g,{x,z:milliers(cible)},2,4))rappelN++;
+ rappelT=rappelIntervalle()}
 let puT=0;const puce=(n,t)=>{const e=$('#info');e.replaceChildren(el('b','',n),el('span','',t));e.hidden=false;puT=3.2},avis=t=>{const e=$('#info');if(!e)return;e.replaceChildren(el('span','',t));e.hidden=false;puT=3.6};
 
 /* ---------- consigne permanente ---------- */
-const LT='<b>A</b> <b>B</b> <b>C</b> ou <b>D</b>',CONS={joue:'Tape '+LT+' pour répondre !',vite:'VITE ! Tape '+LT+' !',pret:'Prépare ta lettre : '+LT,double:'<em>POINTS ×2</em> Tape '+LT+' !',bonne:'BONNE RÉPONSE : <b>{l}</b>',rapides:'{r}',accueil:'Une question, une lettre, des points !',attente:'La partie commence bientôt !',podium:'Bravo à tous ! La suite dans <em>{s} s</em>',general:'Où es-tu dans le classement ?',vote:'Vote : tape un nombre de <b>1</b> à <b>10</b>'};
+const LT='<b>A</b> <b>B</b> <b>C</b> ou <b>D</b>',CONS={joue:'Tape '+LT+' pour répondre !',vite:'VITE ! Tape '+LT+' !',pret:'Prépare ta lettre : '+LT,double:'<em>POINTS ×2</em> Tape '+LT+' !',bonne:'BONNE RÉPONSE : <b>{l}</b>',rapides:'{r}',accueil:'Une question, une lettre, des points !',attente:'La partie commence bientôt !',podium:'Bravo à tous ! La suite dans <em>{s} s</em>',general:'Où es-tu dans le classement ?',vote:'Vote : tape un nombre de <b>1</b> à <b>11</b>'};
 let consK='';
 const programme=()=>phase=='question'?(duree()-phT<5?'vite':x2?'double':'joue'):phase=='revele'?(phT>3.4&&bilan&&bilan.G.length?'rapides':'bonne'):phase=='annonce'?'pret':phase=='accueil'&&!S.autoStart?'attente':phase;
 function majConsigne(){consK='';consigneTick()}
 function consigneTick(){const k=programme(),s=Math.max(0,Math.ceil(du('podium')-phT)),v=k=='podium'?k+s:k;if(v==consK)return;consK=v;const z=$('#consigne'),e=$('#consigneT');z.dataset.k=k;e.innerHTML=CONS[k].replace('{l}',question?LET[question.bonne]:'').replace('{s}',s).replace('{r}','');
- if(k=='rapides')e.replaceChildren(ico('eclair'),...bilan.G.slice(0,3).map((g,i)=>{const p=el('span','rp');p.append(el('b','',i+1),' '+g.p.name+' ',el('em','',sec1(g.t)));return p}));
+ if(k=='rapides')e.replaceChildren(ico('eclair'),...bilan.G.slice(0,3).map((g,i)=>{const p=el('span','rp');p.append(el('b','',i+1),' ',avatarEl(g.p,'petit'),court(g.p.name,13)+' ',el('em','',sec1(g.t)));return p}));
  z.style.setProperty('--k',1);const w=e.scrollWidth,m=z.clientWidth*.95;if(w>m)z.style.setProperty('--k',(m/w*.995).toFixed(3))}
 
 /* ---------- affichage ---------- */
@@ -3031,18 +3262,18 @@ function votant(p,i){const z=$('#rep'+i+' small'),e=el('span','',p.name);z.prepe
 function renderRevele(){const b=question.bonne;$('#qT').className='petit';const x=$('#exp');txt(x,typo(question.exp));x.className=question.exp.length>62?'long':'';x.hidden=false;
  for(let i=0;i<4;i++)$('#rep'+i).classList.add(i==b?'juste':'faux');const z=$('#rep'+b+' small');z.replaceChildren(...bilan.G.slice(0,2).map(g=>el('span','',g.p.name+' +'+g.v)));if(!bilan.G.length)z.append(el('span','',bilan.n?'personne n’a trouvé':'aucune réponse reçue'));else if(bilan.G.length>2)z.append(el('span','plus','et '+(bilan.G.length-2)+' autre'+(bilan.G.length>3?'s':'')))}
 const couronne=p=>p==champ||p==leader?'couronne':p==roiSerie()?'flamme':'';
-const ligne=(p,i,k,o={})=>{const e=el('p',i==0?'un':''),c=couronne(p),nm=el('span');if(c)nm.append(ico(c));nm.append(p.name);e.append(el('b','',i+1),el('i',p.fleche>0?'haut':p.fleche<0?'bas':'',p.fleche>0?'▲':p.fleche<0?'▼':'•'),nm);const t=el('small');if(p.serie>1)t.append(ico('flamme'),String(p.serie));else t.textContent=titre(p);if(p.bouclier)t.prepend(ico('bouclier'));e.append(t);
+const ligne=(p,i,k,o={})=>{const e=el('p',i==0?'un':''),c=couronne(p),nm=el('span');if(c)nm.append(ico(c));nm.append(p.name);e.append(el('b','',i+1),el('i',p.fleche>0?'haut':p.fleche<0?'bas':'',p.fleche>0?'▲':p.fleche<0?'▼':'•'),avatarEl(p),nm);const t=el('small');if(p.serie>1)t.append(ico('flamme'),String(p.serie));else t.textContent=titre(p);if(p.bouclier)t.prepend(ico('bouclier'));e.append(t);
  const j=el('u',p.en>=coutMin()||p.offert?'pret':'');j.style.setProperty('--e',p.en/100);if(!S.energie)j.style.visibility='hidden';e.append(j,el('q','',phase=='revele'&&p.gain?'+'+p.gain:i&&o.av?(o.av[k]==p[k]?'=':'−'+milliers(o.av[k]-p[k])):''),el('em','',milliers(p[k])));return e};
 function majClassement(){const live=/accueil|podium|general|vote/.test(phase),k=live?'ptsS':'ptsM',C=live?classeS():classeM(),z=$('#top');txt($('#topT'),live?'CLASSEMENT DU LIVE':'CETTE MANCHE');z.replaceChildren(...C.slice(0,5).map((p,i)=>ligne(p,i,k,{av:C[i-1]})));if(!C.length)z.append(el('p','vide',live?'Les premiers points t’attendent !':'Personne au classement : à toi !'));
- const h=$('#roi'),s=classeS()[0],T=tous().filter(p=>p.serie>1&&totalQ-p.derQ<3).sort((a,b)=>b.serie-a.serie).slice(0,2);h.replaceChildren();if(!live&&numQ%2==0&&T.length){h.append(ico('flamme'),T.map(p=>p.name+' ×'+p.serie).join(' · '))}else if(!live&&s)h.append(ico('couronne'),'Live : '+s.name+' '+milliers(s.ptsS));h.hidden=!h.childNodes.length;
- const d=$('#der');d.replaceChildren();if(dernier&&!live){const i=C.indexOf(dernier);if(i>4)d.append(ligne(dernier,i,k,{av:C[i-1]}));else if(i<0&&C.length){const e=el('p');e.append(el('b','','–'),el('i','','•'),el('span','',dernier.name),el('small','','a répondu'),el('u'),el('q'),el('em','','0'));e.children[4].style.visibility='hidden';d.append(e)}}}
-function renderPodium(C){for(const i of[0,1,2]){const p=C[i],e=$('#pod'+i),s=e.querySelector('strong');e.classList.toggle('libre',!p);txt(s,p?p.name:'Place libre');s.className=p&&p.name.length>15?'tlong':p&&p.name.length>10?'long':'';txt(e.querySelector('em'),p?milliers(p.ptsM)+' pts':'');const z=e.querySelector('small');z.replaceChildren();if(p&&p.serieM>1)z.append(ico('flamme'),'série de '+p.serieM);else if(!p)z.textContent='à toi ?';txt(e.querySelector('q'),p?titre(p):'')}
- $('#suitePod').replaceChildren(...C.slice(3,9).map((p,i)=>{const e=el('p');e.append(el('b','',i+4),el('span','',p.name),el('em','',milliers(p.ptsM)));return e}));if(C.length<4)$('#suitePod').append(el('p','vide',C.length?'Il reste des places : rejoins la prochaine manche !':'Aucun joueur : réponds à la prochaine question !'));
+ const h=$('#roi'),s=classeS()[0],T=tous().filter(p=>p.serie>1&&totalQ-p.derQ<3).sort((a,b)=>b.serie-a.serie).slice(0,2);h.replaceChildren();if(!live&&numQ%2==0&&T.length){h.append(ico('flamme'),T.map(p=>p.name+' ×'+p.serie).join(' · '))}else if(!live&&s)h.append(avatarEl(s,'petit'),ico('couronne'),'Live : '+s.name+' '+milliers(s.ptsS));h.hidden=!h.childNodes.length;
+ const d=$('#der');d.replaceChildren();if(dernier&&!live){const i=C.indexOf(dernier);if(i>4)d.append(ligne(dernier,i,k,{av:C[i-1]}));else if(i<0&&C.length){const e=el('p');e.append(el('b','','–'),el('i','','•'),avatarEl(dernier),el('span','',dernier.name),el('small','','a répondu'),el('u'),el('q'),el('em','','0'));e.children[5].style.visibility='hidden';d.append(e)}}}
+function renderPodium(C){for(const i of[0,1,2]){const p=C[i],e=$('#pod'+i),s=e.querySelector('strong');e.classList.toggle('libre',!p);e.querySelector('.podAva').replaceChildren(avatarEl(p||{name:'?'},'podium'));txt(s,p?p.name:'Place libre');s.className=p&&p.name.length>15?'tlong':p&&p.name.length>10?'long':'';txt(e.querySelector('em'),p?milliers(p.ptsM)+' pts':'');const z=e.querySelector('small');z.replaceChildren();if(p&&p.serieM>1)z.append(ico('flamme'),'série de '+p.serieM);else if(!p)z.textContent='à toi ?';txt(e.querySelector('q'),p?titre(p):'')}
+ $('#suitePod').replaceChildren(...C.slice(3,9).map((p,i)=>{const e=el('p');e.append(el('b','',i+4),avatarEl(p,'petit'),el('span','',p.name),el('em','',milliers(p.ptsM)));return e}));if(C.length<4)$('#suitePod').append(el('p','vide',C.length?'Il reste des places : rejoins la prochaine manche !':'Aucun joueur : réponds à la prochaine question !'));
  const E=eclairs().slice(0,3),K=roiSerie();$('#podE').replaceChildren(ico('eclair'),el('b','','Éclairs du live'),el('span','',E.length?E.map(p=>p.name+' '+sec1(p.tS/p.tN)).join(' · '):'3 bonnes réponses pour entrer'));$('#podS').replaceChildren(ico('flamme'),el('b','','Roi des séries'),el('span','',K?K.name+' ×'+K.serieMax:'série de 3 pour régner'));
  txt($('#podN'),'Manche '+manche+(themeManche?' · '+CATS[themeManche][0]:'')+(C.length?' · '+C.length+' joueur'+(C.length>1?'s':''):''))}
 function renderGeneral(){const C=classeS(),z=$('#gen');z.style.transform='';z.replaceChildren(...C.slice(0,60).map((p,i)=>ligne(p,i,'ptsS')));if(!C.length)z.append(el('p','vide','Le classement est vide : la première bonne réponse prend la tête !'));txt($('#genN'),C.length>20?C.length+' joueurs · la liste défile':C.length?C.length+' joueur'+(C.length>1?'s':''):'')}
 function genTick(){if(phase!='general')return;const n=Math.min(60,classeS().length);if(n<=20)return;const z=$('#gen'),h=z.scrollHeight-z.parentNode.clientHeight,u=clamp((phT-4)/(du('general')-6),0,1);z.style.transform='translateY('+(-h*ease(u)).toFixed(1)+'px)'}
-function renderAccueil(){const z=$('#champions');z.replaceChildren();const H=histo.filter(h=>!h[4]||demoOk()||testMode()).slice(-2).reverse();if(H.length){z.append(el('h3','','Derniers champions'));for(const h of H){const e=el('p');e.append(ico('couronne'),el('span','',h[2]),el('em','','manche '+h[0]+' · '+milliers(h[3])+' pts'));z.append(e)}}else z.append(el('h3','','Aucun champion pour l’instant'),el('p','vide','Gagne une manche et ton nom s’affiche ici.'));$('#themesA').replaceChildren(...themesActifs().map(c=>{const e=el('span','',CATS[c][0]);e.prepend(ico(CATS[c][2]));e.style.setProperty('--c',CATS[c][1]);return e}))}
+function renderAccueil(){const z=$('#champions');z.replaceChildren();const H=histo.filter(h=>!h[4]||demoOk()||testMode()).slice(-2).reverse();if(H.length){z.append(el('h3','','Derniers champions'));for(const h of H){const e=el('p');e.append(avatarEl({name:h[2],avatar:h[5]||''}),ico('couronne'),el('span','',h[2]),el('em','','manche '+h[0]+' · '+milliers(h[3])+' pts'));z.append(e)}}else z.append(el('h3','','Aucun champion pour l’instant'),el('p','vide','Gagne une manche et ton nom s’affiche ici.'));$('#themesA').replaceChildren(...themesActifs().map(c=>{const e=el('span','',CATS[c][0]);e.prepend(ico(CATS[c][2]));e.style.setProperty('--c',CATS[c][1]);return e}))}
 const testMode=()=>!linked;
 function majVoteT(){const L=partsT(),P=parts(L.map(l=>l[1]));$('#voteT').replaceChildren(...THEMES.map((c,i)=>{const k=L.findIndex(l=>l[0]==c),e=el('div',k<0?'off':'');e.style.setProperty('--c',CATS[c][1]);const b=el('i');b.style.transform='scaleX('+(k<0?0:P[k]/100)+')';e.append(b,el('b','',i+1),ico(CATS[c][2]),el('strong','',CATS[c][0]),el('em','',k<0?'coupé':P[k]+' %'));return e}));txt($('#voteN'),votesT.size?votesT.size+' vote'+(votesT.size>1?'s':'')+' du public':'Le thème de la prochaine manche, c’est toi qui décides')}
 function renderComplet(){const L=classeS().slice(0,50);$('#cl-liste').replaceChildren(...L.map((p,i)=>{const e=el('p',i?'':'un');e.append(el('b','',i+1),el('span','',p.name),el('em','',milliers(p.ptsS)),el('i','',titre(p)+' · '+p.bons+' bonne'+(p.bons>1?'s':'')+' sur '+p.reps+' · meilleure série '+p.serieMax+' · énergie '+p.en+(p.tN?' · '+sec1(p.tS/p.tN)+' en moyenne':'')));return e}));if(!L.length)$('#cl-liste').append(el('p','vide','Pas encore de points dans cette session.'))}
@@ -3226,7 +3457,7 @@ Salut {n} ! Installe-toi, on répond A, B, C ou D dans le chat !
 nouveau:`Bienvenue {n} ! Première réponse, et c’est la {l} !
 Un nouveau joueur ! {n} commence avec la {l} !
 {n} rejoint le quiz, réponse {l} !
-Ravie de te voir {n}, la {l} est notée !
+Ravi de te voir {n}, la {l} est notée !
 {n} entre en jeu avec la {l}, bienvenue !
 Première fois pour {n}, et c’est la {l} !
 Un cerveau de plus, {n} ! Il choisit la {l} !
@@ -3236,7 +3467,7 @@ On accueille {n}, qui répond {l} !
 Tiens, {n} se lance ! La {l}, c’est parti !
 Place à {n} ! Première lettre, la {l} !
 {n} arrive au bon moment, réponse {l} !
-Heureuse de t’avoir avec nous {n} ! La {l} !`,
+Heureux de t’avoir avec nous {n} ! La {l} !`,
 enserie:`{n} est en pleine série et choisit la {l} !
 {x} bonnes réponses de suite pour {n}, qui joue la {l} !
 {n} met sa série de {x} en jeu sur la {l} !
@@ -3732,15 +3963,20 @@ Un nouvel abonné, {n} ! Bienvenue !
 Merci {n}, tu fais partie du plateau !
 Bienvenue dans l’équipe {n} !
 {n} s’abonne, on applaudit !
-Ravie de t’accueillir {n} !
+Ravi de t’accueillir {n} !
 {n}, installe-toi, tu es chez toi !
 Merci pour ta confiance {n} !
 Un nouveau visage, {n} ! Bienvenue !
 {n} a cliqué au bon endroit, merci !
-Heureuse de te compter parmi nous {n} !
+Heureux de te compter parmi nous {n} !
 Bienvenue {n}, {x} points pour commencer !
 {n} reçoit {x} points de bienvenue !
-La famille s’agrandit avec {n} !`,
+La famille s’agrandit avec {n} !
+Merci {n}, ton abonnement fait super plaisir !
+Un immense merci {n}, bienvenue chez toi !
+{n}, merci de nous rejoindre, on va bien s’amuser !
+Merci {n} ! Le plateau t’accueille comme une star !
+{n} s’abonne, merci merci merci !`,
 abonnesN:`Plusieurs nouveaux abonnés, bienvenue à tous !
 Bienvenue à tous ceux qui nous rejoignent !
 Vous êtes nombreux à vous abonner, merci !
@@ -3771,21 +4007,50 @@ Répondez, gagnez de l’énergie, et tapez joker, bouclier ou vol !
 Votre énergie monte à chaque réponse, pensez à vos pouvoirs !
 Un bouclier protège votre série, tapez bouclier !
 Merci à ceux qui soutiennent le live !`,
+rTap:`Tapotez l’écran, la cagnotte monte ! Plus que {x} tapotages pour le prochain palier !
+Vos cœurs comptent ! Encore {x} tapotages et tout le monde est récompensé !
+On tapote, on tapote ! Le palier à {z} se rapproche, plus que {x} !
+Chaque tapotage remplit la cagnotte du public, allez-y !
+Plus que {x} tapotages pour débloquer le bonus, vos doigts sont en or !
+La cagnotte vous attend : tapotez l’écran, c’est gratuit et ça aide tout le monde !
+Encore un petit effort de tapotage, le palier est à {z} !
+Tapotez pendant que vous réfléchissez, la cagnotte adore ça !`,
+rPartage:`Partagez le live à un ami, le quiz est meilleur à plusieurs !
+Qui osez-vous défier ? Partagez le live et amenez votre équipe !
+Plus on est de cerveaux, plus la manche est serrée : partagez !
+Faites tourner le live, vos amis peuvent encore entrer dans la partie !
+Un petit partage, et la prochaine manche sera un vrai duel !
+Invitez quelqu’un de fort en quiz, on veut du niveau !
+Partagez le live, le podium n’attend que vos amis !
+Appelez les renforts : partagez le live autour de vous !`,
 rAbo:`Abonnez-vous, je vous accueille par votre nom !
 Un abonnement, et {x} points de bienvenue !
 Pensez à vous abonner pour retrouver le quiz !
 Si le quiz vous plaît, abonnez-vous !
-Les nouveaux abonnés gagnent {x} points !`,
+Les nouveaux abonnés gagnent {x} points !
+Nouveau ici ? Abonne-toi, ta place au classement t’attend !
+Abonnez-vous pour ne pas rater les prochaines manches !
+Un abonnement et on se retrouve à chaque quiz !
+Rejoignez la bande, abonnez-vous et tapez votre première lettre !
+Vous aimez le jeu ? L’abonnement, c’est le meilleur merci !`,
+i_aurevoir:`Au revoir {n}, à bientôt sur le plateau !
+Bonne nuit {n}, merci d’avoir joué avec nous !
+À bientôt {n}, reviens vite tenter le podium !
+Merci {n}, bonne soirée et à la prochaine manche !
+On te dit au revoir {n}, la place reste chaude !
+Bonne nuit {n}, fais de beaux rêves de quiz !
+À plus {n}, merci pour ta présence !
+Au revoir {n}, on t’attend pour la revanche !`,
 i_salut:`Bonjour {n}, bienvenue sur le plateau !
 Salut {n} ! Prêt à jouer ?
-Coucou {n}, contente de te voir !
+Coucou {n}, content de te voir !
 Bienvenue {n}, tape A, B, C ou D pour jouer !
 Hello {n}, installe-toi bien !
 Salut {n}, tu tombes à pic !
 Bonsoir {n} ! Les questions t’attendent !
 Un grand bonjour à {n} !
 {n} est là, on peut commencer !
-Ravie de te lire {n} !`,
+Ravi de te lire {n} !`,
 i_cava:`Ça va très bien {n}, et toi ? Prêt pour un quiz ?
 En pleine forme {n}, merci !
 Toujours bien avec vous {n} !
@@ -3899,10 +4164,10 @@ Le tableau complet, du premier au vingtième !
 Qui est dans les vingt premiers ? Regardez bien !
 Le classement général, tout en détail !
 Chaque point compte, voici le tableau du live !`,
-themes:`À vous de choisir le prochain thème ! Tapez de 1 à 10 !
-Vote du thème ! Un chiffre, de 1 à 10 !
+themes:`À vous de choisir le prochain thème ! Tapez de 1 à 11 !
+Vote du thème ! Un chiffre, de 1 à 11 !
 Quel thème pour la suite ? Tapez son numéro !
-Manga, sport, foot, géographie, animaux, musique… Votez !
+Manga, sport, foot, géographie, animaux, musique, jeux vidéo… Votez !
 Le public décide du thème, à vos chiffres !
 C’est vous les programmateurs, choisissez un thème !`,
 themeGagne:`Le public a choisi : {c} !
@@ -3943,7 +4208,7 @@ Ici Hugo, en direct du plateau !
 Micro ouvert, lumière allumée, tout va bien !
 Voix, bouche et sous-titre, tout part ensemble !`};
 const PH={};for(const g in PB)PH[g]=PB[g].split('\n');PH.lire=['{z}'];
-const SITUATIONS={'Accueil et nouvelle manche':['accueil','rejouer','attente'],'Annonce de la question et du thème':['annonce','epuise'],'Dernière question, éclair, points doublés':['derniere','eclair','double','avantPodium'],'Choix A, B, C ou D':['vote','premier'],'Nouveau joueur et série en jeu':['arrivee','arriveeHors','nouveau','enserie','duo','danger'],'Réponses groupées':['groupe','mixte'],'Réponse répétée ou floue (anti-spam)':['deja','flou'],'Réponse trop tard ou trop tôt':['tard','horsjeu'],'Relance quand personne ne répond':['relance'],'Commentaire des votes et compte à rebours':['votes','compte'],'Révélation':['revele'],'Bonne réponse':['bon','rapide','bonsN'],'Mauvaise réponse':['mal'],'Personne n’a trouvé ou répondu, transition':['aucun','vide','suite'],'Série qui monte':['serie'],'Série qui casse':['casse'],'Prise de tête et titres':['tete','titre'],'Podium':['podium'],'Vainqueur, places et champion':['gagnant','places','podvide','defense','general'],'Vote du thème et relances':['themes','themeGagne','themeMelange','rCadeau','rAbo'],'Cadeaux':['cadeau1','cadeau2','cadeau3','cadeauxN'],'Nouveaux abonnés et cagnotte du public':['abonne','abonnesN','etoiles','jauge'],'Pouvoirs et énergie':['joker','pret','bouclier','bouclierOk','vol','volRate','perso','gel','nonEnergie','nonPouvoir'],'Saluts et questions simples':['i_salut','i_cava','i_merci','i_bravo','i_regles','i_nom','i_robot','i_points','i_indice'],'Indices, reprise et essais':['indice','reprise','test']};
+const SITUATIONS={'Accueil et nouvelle manche':['accueil','rejouer','attente'],'Annonce de la question et du thème':['annonce','epuise'],'Dernière question, éclair, points doublés':['derniere','eclair','double','avantPodium'],'Choix A, B, C ou D':['vote','premier'],'Nouveau joueur et série en jeu':['arrivee','arriveeHors','nouveau','enserie','duo','danger'],'Réponses groupées':['groupe','mixte'],'Réponse répétée ou floue (anti-spam)':['deja','flou'],'Réponse trop tard ou trop tôt':['tard','horsjeu'],'Relance quand personne ne répond':['relance'],'Commentaire des votes et compte à rebours':['votes','compte'],'Révélation':['revele'],'Bonne réponse':['bon','rapide','bonsN'],'Mauvaise réponse':['mal'],'Personne n’a trouvé ou répondu, transition':['aucun','vide','suite'],'Série qui monte':['serie'],'Série qui casse':['casse'],'Prise de tête et titres':['tete','titre'],'Podium':['podium'],'Vainqueur, places et champion':['gagnant','places','podvide','defense','general'],'Vote du thème et relances':['themes','themeGagne','themeMelange','rCadeau'],'Rappels tapotage, abonnement, partage':['rTap','rAbo','rPartage'],'Cadeaux':['cadeau1','cadeau2','cadeau3','cadeauxN'],'Nouveaux abonnés et cagnotte du public':['abonne','abonnesN','etoiles','jauge'],'Pouvoirs et énergie':['joker','pret','bouclier','bouclierOk','vol','volRate','perso','gel','nonEnergie','nonPouvoir'],'Saluts et questions simples':['i_salut','i_aurevoir','i_cava','i_merci','i_bravo','i_regles','i_nom','i_robot','i_points','i_indice'],'Indices, reprise et essais':['indice','reprise','test']};
 
 /* ---------- Hugo, l'animateur du quiz : personnage inventé, dessiné en code ----------
    Fond, buste, tête et casque sont préparés une fois. Seuls les yeux, les sourcils, la bouche et les mains sont tracés à chaque image. */
@@ -4074,21 +4339,21 @@ function leoDessine(c){const E=LEO,{L,H}=E,k=c.width/L,q=c.getContext('2d'),X=E.
 let vt=0,vxFile=[],vxDit=null,vxJeton=0,vxFin=-99,vxLibre=0,vxVoix=null,vxReserve={},vxHist={},vxPret=false,vxDern={};
 const synth=()=>window.speechSynthesis,voixOn=()=>S.voice&&!S.mute&&S.volVoice>0&&!!synth(),parleOn=()=>voixOn()||S.comm,voixOccupee=()=>parleOn()&&(!!vxDit||vxFile.some(q=>q.prio>1));
 const FREQ={calme:{accueil:6,question:8,revele:4,podium:6,general:6,vote:8},normale:{accueil:3.5,question:4.5,revele:2.2,podium:3,general:3.5,vote:5},bavarde:{accueil:2,question:2.5,revele:1.4,podium:2,general:2,vote:3}};
-const DELAIS={deja:7,flou:8,tard:6,horsjeu:6,groupe:3,mixte:3,jauge:25,rCadeau:80,rAbo:90,relance:3,pret:14,nonEnergie:5,nonPouvoir:5,i_salut:3,serie:6,arrivee:7,arriveeHors:12}; // secondes mini entre deux phrases de la même famille
+const DELAIS={deja:7,flou:8,tard:6,horsjeu:6,groupe:3,mixte:3,jauge:25,rCadeau:80,rAbo:18,rTap:18,rPartage:18,relance:3,pret:14,nonEnergie:5,nonPouvoir:5,i_salut:3,serie:6,arrivee:7,arriveeHors:12}; // secondes mini entre deux phrases de la même famille
 // Dernier contrôle avant de parler. Bot : annoncé comme bot. Pseudo interdit, même une fois rendu prononçable : « un viewer ».
 const nomVoix=b=>{if(!b)return'un joueur';const brut=String(b.name||''),n=brut.replace(/[._\-]+/g,' ').replace(/[^\p{L}\p{N} ]/gu,'').replace(/\d{3,}/g,' ').replace(/\s+/g,' ').trim().slice(0,24);return!n||bloque(brut)||bloque(n)?'un joueur':n};
 // Pioche sans remise : toutes les phrases d'une famille passent avant qu'une seule revienne.
 function phrase(g){let r=vxReserve[g];const n=PH[g].length,h=vxHist[g]=vxHist[g]||[];if(!r||!r.length){r=PH[g].map((_,i)=>i);for(let i=r.length;--i>0;){const j=R()*(i+1)|0;[r[i],r[j]]=[r[j],r[i]]}const v=h.slice(-Math.floor(n/2));r=vxReserve[g]=[...r.filter(i=>v.includes(i)),...r.filter(i=>!v.includes(i))]}const i=r.pop();h.push(i);if(h.length>n)h.shift();return PH[g][i]} // au nouveau tour, la moitié dite en dernier repasse en dernier
 function dire(g,x={},prio=2,vie=5,ok){if((pause&&!testing)||!parleOn()||!PH[g])return false;
  if(prio<=3){if(DELAIS[g]&&vt-(vxDern[g]??-99)<DELAIS[g])return false;if(prio==1&&(vxDit||vxFile.length||vt-vxFin<.6))return false;if(prio==2&&(vxFile.length>1||(vxFile[0]&&vxFile[0].prio>2)))return false;vxFile=vxFile.filter(q=>q.g!=g)}
- const som=/^cadeau[12]$/.test(g)?'cadeauxN':g=='abonne'?'abonnesN':'';if(som){const L=vxFile.filter(q=>q.g==g||q.g==som||(som=='cadeauxN'&&/^cadeau[12]$/.test(q.g)));if(L.length>=2){vxFile=vxFile.filter(q=>!L.includes(q));g=som}}
+ if(prio>3)vxFile=vxFile.filter(q=>q.g!=g||q.prio>prio);const som=/^cadeau[12]$/.test(g)?'cadeauxN':g=='abonne'?'abonnesN':'';if(som){const L=vxFile.filter(q=>q.g==g||q.g==som||(som=='cadeauxN'&&/^cadeau[12]$/.test(q.g)));if(L.length>=2){vxFile=vxFile.filter(q=>!L.includes(q));g=som}}
  vxDern[g]=vt;let t=phrase(g);/* jamais de phrase à trou */const trou=()=>(t.match(/\{[a-z]\}/g)||[]).some(q=>x[q[1]]===undefined);for(let i=0;i<12&&trou();i++)t=phrase(g);if(trou()){window.QUIZ&&(QUIZ.trous=(QUIZ.trous||0)+1);return false}const v={n:()=>nomVoix(x.n),m:()=>nomVoix(x.m),l:()=>x.l,r:()=>x.r,c:()=>x.c,x:()=>x.x,z:()=>x.z};
  t=t.replace(', {r}',()=>', '+(/^(Le|La|Les|Un|Une|Des|Du|De|D’|L’|À|En|Au|Oui|Non|Il|Elle|On|Pour|Avec|Dans|Sur|Environ|Être|Avoir|Faire|Se|Ne|Non)(?=[ ’]|$)|^[LDJ]’/.test(x.r||'')?x.r[0].toLowerCase()+x.r.slice(1):x.r)).replace(/\{(\w)\}/g,(m,k)=>v[k]?v[k]():m).replace(/\u202f/g,' ').replace(/ ([!?])/g,' $1').replace(/([.!?…]) [.!]$/,'$1');t=t[0].toUpperCase()+t.slice(1);
  const q={g,t,prio,vie:prio>=5?Math.max(vie,10):vie,at:vt,ph:phase,ok,test:testing};
  // v4 : Hugo finit toujours sa phrase. Une priorité haute passe devant la file, jamais par-dessus la voix en cours.
  if(prio>=5)vxFile=vxFile.filter(x=>x.prio>2);
  vxFile.push(q);vxFile.sort((a,b)=>b.prio-a.prio||a.at-b.at);while(vxFile.length>4)vxFile.pop();parler();return true}
-const HUMEUR_DE={accueil:['joie','coucou'],attente:['joie','coucou'],rejouer:['joie','mains'],annonce:['joie','doigt'],derniere:['excite','poing'],eclair:['surprise','mains'],double:['excite','mains'],vote:['joie','pouce'],premier:['joie','poing'],nouveau:['joie','coucou'],niveau:['excite','poing'],champion:['excite','poings'],arrivee:['joie','coucou'],arriveeHors:['joie','coucou'],enserie:['excite','doigt'],duo:['joie','mains'],groupe:['excite','poings'],mixte:['joie','mains'],deja:['joie','paume'],flou:['surprise','doigt'],tard:['inquiet','paume'],relance:['joie','paume'],indice:['joie','doigt'],votes:['concentre','doigt'],bon:['joie','pouce'],rapide:['excite','pouce'],bonsN:['joie','mains'],mal:['inquiet','paume'],aucun:['surprise','paume'],serie:['excite','poings'],casse:['surprise','paume'],tete:['excite','mains'],podium:['excite','mains'],gagnant:['excite','poings'],joker:['joie','doigt'],bouclier:['joie','poing'],vol:['surprise','mains'],volRate:['surprise','paume'],pret:['excite','doigt'],nonEnergie:['inquiet','paume'],defense:['excite','doigt'],themes:['joie','mains'],i_salut:['joie','coucou']};
+const HUMEUR_DE={accueil:['joie','coucou'],attente:['joie','coucou'],rejouer:['joie','mains'],annonce:['joie','doigt'],derniere:['excite','poing'],eclair:['surprise','mains'],double:['excite','mains'],vote:['joie','pouce'],premier:['joie','poing'],nouveau:['joie','coucou'],niveau:['excite','poing'],champion:['excite','poings'],arrivee:['joie','coucou'],arriveeHors:['joie','coucou'],enserie:['excite','doigt'],duo:['joie','mains'],groupe:['excite','poings'],mixte:['joie','mains'],deja:['joie','paume'],flou:['surprise','doigt'],tard:['inquiet','paume'],relance:['joie','paume'],indice:['joie','doigt'],votes:['concentre','doigt'],bon:['joie','pouce'],rapide:['excite','pouce'],bonsN:['joie','mains'],mal:['inquiet','paume'],aucun:['surprise','paume'],serie:['excite','poings'],casse:['surprise','paume'],tete:['excite','mains'],podium:['excite','mains'],gagnant:['excite','poings'],joker:['joie','doigt'],bouclier:['joie','poing'],vol:['surprise','mains'],volRate:['surprise','paume'],pret:['excite','doigt'],nonEnergie:['inquiet','paume'],defense:['excite','doigt'],themes:['joie','mains'],i_salut:['joie','coucou'],i_aurevoir:['joie','coucou'],abonne:['joie','mains']};
 const journal=[];let journalN=0;
 const finVoix=j=>{if(j!=vxJeton||!vxDit)return;const q=vxDit;q.fin=vt;vxDit=null;vxFin=vt;sousTitre('');journalN++;journal.push(q);if(journal.length>60)journal.shift();parler()};
 function morceauxVoix(t){const out=[];let reste=t.trim();while(reste.length>110){let cut=Math.max(reste.lastIndexOf('. ',110),reste.lastIndexOf('! ',110),reste.lastIndexOf('? ',110),reste.lastIndexOf(', ',110),reste.lastIndexOf(' ',110));if(cut<45)cut=110;out.push(reste.slice(0,cut+1).trim());reste=reste.slice(cut+1).trim()}if(reste)out.push(reste);return out}
@@ -4237,20 +4502,20 @@ function purgeDemo(tests){const faux=p=>p&&(p.demo||(tests&&p.test));if(champ&&f
 function setLinked(v){if(v&&!linked&&!dejaRelie)purgeDemo(true);else if(v&&!linked)purgeDemo();linked=v;$('.tests').classList.toggle('bloque',!!v);if(v){dejaRelie=true;reDelay=5000}if(typeof majTry=='function')majTry()}
 function status(t,code){txt($('#etat-co'),code=='connected'?'Connecté au live':code=='error'?'Erreur de connexion':code=='wait'&&S.user?'Connexion en cours':'Non connecté');$('#etat-co').className=code=='connected'?'ok':code=='error'?'err':'';coEtat=code;resumes();const e=$('#stat');e.textContent=t;e.className=code=='connected'?'ok':code=='error'?'err':code=='disconnected'?'':'wait'}
 const vusEuler=new Set(),arrives=new Set();let arriveeT=-99;
-function arrivee(id,name){ // nouvel arrivant : incitation personnalisée avec les secondes restantes
+function arrivee(id,name,url){ // nouvel arrivant : incitation personnalisée avec les secondes restantes
  if(pause||people.has(id)||arrives.has(id))return false;const I=identite(id,name);if(!I)return false;arrives.add(id);if(arrives.size>1200)arrives.clear();
- if(now-arriveeT<7)return true;arriveeT=now;const p={name:I[1]};
+ if(now-arriveeT<7)return true;arriveeT=now;const p={name:I[1],avatar:bloque(id)||bloque(name)?'':urlAvatar(url)};if(p.avatar){avCache.set(I[0],p.avatar);if(avCache.size>120)avCache.delete(avCache.keys().next().value)}
  if(phase=='question'){const r=Math.ceil(duree()-phT);if(r>=4){annonce('arrivee',{n:p,x:r},4);dire('arrivee',{n:p,x:r},3,4);return true}}
  dire('arriveeHors',{n:p},2,5);return true}
 function eulerEvent(m){ // un événement Euler -> le même chemin interne que les tests
  if(!m||typeof m!='object')return;const type=String(m.type||m.event||''),d=m.data&&typeof m.data=='object'?m.data:{},u=d.user&&typeof d.user=='object'?d.user:{};
  const msgId=d.common?.msgId??d.msgId??m.msgId;if(msgId!=null&&String(msgId)!=='0'){const k=type+'|'+msgId;if(vusEuler.has(k))return;vusEuler.add(k);if(vusEuler.size>3000)vusEuler.delete(vusEuler.values().next().value)}
- const nom=u.uniqueId||u.displayId||u.unique_id||d.uniqueId||u.nickname;if(!nom)return;const user={uniqueId:String(nom),nickname:u.nickname||String(nom)};
+ const nom=u.uniqueId||u.displayId||u.unique_id||d.uniqueId||u.nickname;if(!nom)return;const user={uniqueId:String(nom),nickname:u.nickname||String(nom),profilePictureUrl:avatarDe(u,d)};
  if(type=='WebcastChatMessage'||type=='chat'){const texte=String(d.comment??d.content??'');const mots=motsCles(texte);if(mots&&!bloque(texte))receive({event:'chat',data:{user,comment:mots}})} // jamais de texte libre affiché/prononcé
  else if(type=='WebcastLikeMessage'||type=='like')receive({event:'like',data:{user,likeCount:Math.min(1000,Math.max(1,Number(d.likeCount??d.count)||1))}});
  else if(type=='WebcastGiftMessage'||type=='gift'){const g=d.giftDetails||d.gift||d.extendedGiftInfo||{},num=(...v)=>{for(const x of v){const n=Number(x);if(Number.isFinite(n)&&n>0)return n}return 0};
   receive({event:'gift',data:{user,giftId:num(d.giftId,g.id,g.giftId),serie:num(d.groupId,d.group_id),giftType:num(g.giftType,g.type,d.giftType),...(d.repeatEnd==null&&d.repeat_end==null?{}:{repeatEnd:!!Number(d.repeatEnd??d.repeat_end)}),diamondCount:num(g.diamondCount,g.diamond_count,d.diamondCount),repeatCount:num(d.repeatCount,d.repeat_count,d.comboCount)||1,totalDiamondCount:num(d.totalDiamondCount,g.totalDiamondCount)}})}
- else if(type=='WebcastMemberMessage'||type=='member')arrivee(user.uniqueId,user.nickname);
+ else if(type=='WebcastMemberMessage'||type=='member')arrivee(user.uniqueId,user.nickname,user.profilePictureUrl);
  else if(type=='WebcastSubNotifyMessage'||type=='subscribe')receive({event:'follow',data:{user}});
  else if(type=='WebcastSocialMessage'||type=='social'){const aff=String(d.common?.displayText?.displayType??d.common?.displayText?.key??d.displayType??'');if(!/share/i.test(aff)&&(/follow/i.test(aff)||Number(d.action)===1))receive({event:'follow',data:{user}})}}
 function connect(){
@@ -4275,7 +4540,7 @@ function connect(){
 function reconnect(){clearTimeout(reT);const o=ws;ws=null;try{o?.close()}catch{}setLinked(false);connect()}
 function receive(m){if(!m||m.event=='pong')return;if(m.event=='status'){if(m.data.ok&&!linked)avis('Chat relié');setLinked(!!m.data.ok);status(m.data.text,m.data.code||(m.data.ok?'connected':'wait'));return}
  if(m.event=='blocked'){avis('Un pseudo interdit a été masqué');return}
- const d=m.data||{},u=d.user||d,id=String(u.uniqueId||u.userId||''),name=u.uniqueId||u.nickname,url='';if(!id)return;if(u.neutre&&S.bloques=='ignore')return;
+ const d=m.data||{},u=d.user||d,id=String(u.uniqueId||u.userId||''),name=u.uniqueId||u.nickname,url=avatarDe(u,d);if(!id)return;if(u.neutre&&S.bloques=='ignore')return;
  if(pause){garder(m.event,id,name,url,d);return}
  if(m.event=='chat')chat(id,name,d.comment||'',url);
  else if(m.event=='gift')giftEvent(id,name,url,d);
@@ -4288,7 +4553,7 @@ const FAKE=['lila.quiz','toto_malin','max_cerveau','nono7','la_curieuse','zed.qu
 function demo(dt){if(!demoOk())return;demoT-=dt;if(demoT>0)return;demoT=.5+R()*1.1;const n=pick(FAKE),i='demo:'+n;if(phase=='question'){if(!reps.has(i))chat(i,n,R()<.52?'abcd'[question.bonne]:pick([...'abcd']),'',1);else like(i,n,'',5+R()*12|0)}else if(phase=='vote')chat(i,n,String(1+(R()*6|0)),'',1);const p=people.get(i);if(p)p.demo=true}
 
 /* ---------- commandes de l’hôte ---------- */
-const F={user:'#o-user',key:'#o-key',url:'#o-url',demo:'#o-demo',autoStart:'#o-autostart',dQuestion:'#o-dquestion',dRevele:'#o-drevele',nbQ:'#o-nbq',theme:'#o-theme',voteTheme:'#o-votetheme',eclair:'#o-eclair',progression:'#o-progression',indices:'#o-indices',follow:'#o-follow',energie:'#o-energie',jokers:'#o-jokers',bouclier:'#o-bouclier',vol:'#o-vol',volPts:'#o-volpts',pvDouble:'#o-pvdouble',pvGel:'#o-pvgel',effCadeaux:'#o-cadeaux',cagnotte:'#o-cagnotte',palierBonus:'#o-palier',annonces:'#o-annonces',annTaille:'#o-anntaille',bloques:'#o-bloques',comm:'#o-comm',commTaille:'#o-commtaille',sous:'#o-sous',freq:'#o-freq',voice:'#o-voice',volVoice:'#o-volvoice',rateVoice:'#o-ratevoice',pitchVoice:'#o-pitchvoice',mute:'#o-mute',music:'#o-music',volMusic:'#o-volmusic',volFx:'#o-volfx'};
+const F={user:'#o-user',key:'#o-key',url:'#o-url',demo:'#o-demo',autoStart:'#o-autostart',dQuestion:'#o-dquestion',dRevele:'#o-drevele',nbQ:'#o-nbq',theme:'#o-theme',voteTheme:'#o-votetheme',eclair:'#o-eclair',progression:'#o-progression',indices:'#o-indices',follow:'#o-follow',energie:'#o-energie',jokers:'#o-jokers',bouclier:'#o-bouclier',vol:'#o-vol',volPts:'#o-volpts',pvDouble:'#o-pvdouble',pvGel:'#o-pvgel',effCadeaux:'#o-cadeaux',cagnotte:'#o-cagnotte',palierBonus:'#o-palier',annonces:'#o-annonces',annTaille:'#o-anntaille',bloques:'#o-bloques',comm:'#o-comm',commTaille:'#o-commtaille',sous:'#o-sous',freq:'#o-freq',rappels:'#o-rappels',voice:'#o-voice',volVoice:'#o-volvoice',rateVoice:'#o-ratevoice',pitchVoice:'#o-pitchvoice',mute:'#o-mute',music:'#o-music',volMusic:'#o-volmusic',volFx:'#o-volfx'};
 const nombres=new Set(['nbQ']),DEPEND={sous:'comm',commTaille:'comm',jokers:'energie',bouclier:'energie',vol:'energie',volPts:'energie',pvDouble:'energie',pvGel:'energie',effCadeaux:'energie',palierBonus:'cagnotte',annTaille:'annonces'};
 const majOptions=()=>{for(const k in DEPEND)$(F[k]).closest('label').classList.toggle('inactif',!S[DEPEND[k]]);$(F.voteTheme).closest('label').classList.toggle('inactif',!!S.theme);$('#themes').classList.toggle('inactif',!!S.theme);renderThemes();resumes();renderComplet()};
 for(const k in F){const e=$(F[k]);if(e.type=='checkbox')e.checked=S[k];else e.value=S[k];
@@ -4344,6 +4609,34 @@ const TESTS={
  theme(){if(S.theme||themesVote().length<2)return'Vote du thème impossible : active au moins deux thèmes et coupe le mode thème unique.';setPhase('vote');['1','3','3','astronomie','6','3','sport','7','10','musique'].forEach((m,i)=>testChat('programme_'+String.fromCharCode(97+i),m));testChat('programme_a','3');const p=parts(partsT().map(x=>x[1])),s=p.reduce((a,b)=>a+b,0),g=[...votesT.values()].filter(c=>c=='astro').length;const h=$('#voteT').textContent;finVote();const ok=themeManche=='astro';return s==100&&(ok||S.themesOff.includes('astro'))?'✅ Vote du thème : 10 votants, '+g+' pour Astronomie, total 100 %, thème gagnant appliqué à la manche.'+VOIR:'⚠️ Vote : '+s+' '+themeManche},
  annonces(){poser();const L=Object.keys(AP),ko=[];const f=S.annonces;S.annonces=true;for(const g of L){file=[];annT=-99;finAlerte();annonce(g,{n:{name:'viewer_test'},m:g=='palier'?15:{name:'cible_b'},x:'5',c:'Fusée'},6);alerteTick(.1);const t=$('#alerte b').textContent+$('#alerte span').textContent;if($('#alerte').hidden||/[{}]|undefined|null/.test(t))ko.push(g)}S.annonces=f;file=[];return ko.length?'⚠️ Annonces : '+ko:'✅ Annonces : '+L.length+' types affichés, '+Object.values(AP).flat().length+' formulations, aucun trou.'},
  'annonce-voir'(){const L=Object.keys(AP);annV=(annV+1)%L.length;const g=L[annV];file=[];finAlerte();annonce(g,{n:{name:'viewer_test'},m:g=='palier'?15:{name:'cible_b'},x:/rapide/.test(g)?'1,8 s':/Joker/.test(g)?'C':'5',c:'Fusée'},6);return'✅ Annonce « '+g+' » ('+(annV+1)+'/'+L.length+') : appuie encore pour la suivante.'+VOIR},
+ rappels(){taire();vxDit=null;vxFile=[];file=[];finAlerte();alGap=0;for(const g of['rTap','rAbo','rPartage'])delete vxDern[g];const sv={phase,phT,rappelT,rappelI,rappelN,rappels:S.rappels};S.rappels='souvent';
+  const voixAvant=vxFile.length;phase='revele';phT=2;rappelT=0;rappelTick(.1);
+  const bloqueRevele=rappelN==sv.rappelN;
+  phase='accueil';phT=5;vxFile=[];file=[];alCur=null;const n0=rappelN,i0=rappelI;
+  rappelT=0;rappelTick(.1);const premier=vxFile[0]?.g,bandeau=file[0]?.g;
+  vxFile=[];file=[];rappelT=0;rappelTick(.1);const deuxieme=vxFile[0]?.g;
+  const rotation=premier&&deuxieme&&premier!=deuxieme&&rappelN==n0+2&&bandeau&&bandeau.startsWith('rappel');
+  const intervalleOk=rappelT==22;
+  phase=sv.phase;phT=sv.phT;rappelT=sv.rappelT;rappelI=sv.rappelI;S.rappels=sv.rappels;vxFile=[];file=[];
+  file=[];finAlerte();alGap=0;annonce('rappelTap',{x:'10',z:'300'},3);annonce('rappelTap',{x:'9',z:'300'},3);annonce('rappelAbo',{x:50},3);
+  const dedupe=file.length==2;alerteTick(.1);const unSeul=!!alCur&&file.length==1;alT=0;alerteTick(.1);const gapOk=!alCur&&alGap>0;alerteTick(.2);const pasEncore=!alCur;alerteTick(.2);const suivant=!!alCur;finAlerte();file=[];alGap=0;
+  const tempsOk=DEF.dQuestion==21&&document.querySelector('#o-dquestion')!=null;
+  return bloqueRevele&&rotation&&intervalleOk&&dedupe&&unSeul&&gapOk&&pasEncore&&suivant&&tempsOk?'✅ Rappels : rotation tapotage → abonnement → partage en voix + bandeau toutes les 22 s en mode Souvent, jamais pendant la révélation ; bandeaux un à la fois avec pause entre deux, pas de doublon en file ; temps de réponse 21 s par défaut, réglable dans Réglages → Jeu.':'⚠️ Rappels : bloqueRevele='+bloqueRevele+' premier='+premier+' deuxieme='+deuxieme+' bandeau='+bandeau+' intervalleOk='+intervalleOk+' dedupe='+dedupe+' unSeul='+unSeul+' gapOk='+gapOk+' pasEncore='+pasEncore+' suivant='+suivant+' tempsOk='+tempsOk},
+ social(){poser({neuf:1});setPhase('accueil');essai({event:'chat',data:{user:{uniqueId:'partant_a'},comment:'je pars bonne nuit'}});essai({event:'chat',data:{user:{uniqueId:'partant_a'},comment:'au revoir'}});essai({event:'follow',data:{user:{uniqueId:'merci_abo',profilePictureUrl:'https://example.com/abo.jpg'}}});
+  const av=file.some(a=>a.g=='aurevoir'&&a.pers?.name=='partant_a'),ab=file.some(a=>a.g=='abonne'&&a.pers?.name=='merci_abo'),vx=(annCompte.aurevoir||0)>=1&&PH.i_aurevoir.join(' ').includes('{n}'),va=(annCompte.abonne||0)>=1&&PH.abonne.join(' ').toLowerCase().includes('merci');
+  return av&&ab&&vx&&va?'✅ Social : Hugo dit au revoir par pseudo avec bandeau, remercie le nouvel abonné avec avatar, anti-spam actif.':'⚠️ Social av='+av+' ab='+ab+' vx='+vx+' va='+va},
+ avatars(){poser({neuf:1});const img='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80"><rect width="80" height="80" fill="#ff4f86"/><circle cx="40" cy="32" r="16" fill="#fff"/><rect x="18" y="52" width="44" height="22" rx="11" fill="#fff"/></svg>');
+  // URL https simulée via receive, puis avatar local de démonstration pour la capture
+  essai({event:'chat',data:{user:{uniqueId:'photo_a',profilePictureUrl:'https://example.com/a.jpg'},comment:bonne()}});
+  essai({event:'follow',data:{user:{uniqueId:'photo_b',avatar:'https://example.com/b.jpg'}}});
+  essai({event:'gift',data:{user:{uniqueId:'photo_c',profilePictureUrl:'https://example.com/c.jpg'},giftType:2,repeatEnd:true,diamondCount:1,repeatCount:1}});
+  essai({event:'chat',data:{user:{uniqueId:'sans_photo'},comment:bonne()}});
+  const bad='con'+'nard'+'_photo';essai({event:'chat',data:{user:{uniqueId:bad,profilePictureUrl:'https://example.com/bad.jpg'},comment:bonne()}});
+  for(const id of['photo_a','photo_b','photo_c']){const p=P1(id);if(p)p.avatar=img}
+  finir();numQ=S.nbQ;setPhase('podium');majClassement();renderGeneral();
+  const av=[...document.querySelectorAll('#podium .ava img,#top .ava img,#gen .ava img')].length,init=[...document.querySelectorAll('#gen .ava')].some(e=>e.textContent.toLowerCase().includes('sa')),badOk=!document.querySelector('#stage').textContent.includes(bad)&&![...document.querySelectorAll('#stage img')].some(i=>i.src.includes('bad.jpg'));
+  annonce('abonne',{n:P1('photo_b'),x:50},6);alCur=null;file=file.filter(a=>a.g=='abonne');for(let i=0;i<12&&!document.querySelector('#alerte em .ava img');i++)alerteTick(.1);const bandeau=!!document.querySelector('#alerte em .ava img');
+  return av>=3&&init&&badOk&&bandeau?'✅ Photos de profil : avatar Euler au podium, classement et bandeau, initiales sans photo, pseudo interdit sans photo ni pseudo.'+VOIR:'⚠️ Avatars av='+av+' init='+init+' bad='+badOk+' bandeau='+bandeau},
  interdit(){poser();const bad='con'+'nard'+'_test',av=people.size,b0=S.bloques;S.bloques='neutre';testChat(bad,'a');testChat(bad,'joker');testGift(bad,1);essai({event:'follow',data:{user:{uniqueId:bad}}});testLike(bad,5);const n=nomVoix({name:bad}),p=[...reps.values()].find(r=>/^Joueur \d+$/.test(r.p.name)),ok=!people.has(bad)&&p&&n=='un joueur'&&!document.querySelector('#stage').textContent.includes(bad)&&!JSON.stringify([...people.keys()]).includes(bad);S.bloques='ignore';const r=reps.size;testChat(bad+'2','a');const ig=reps.size==r;S.bloques=b0;return ok&&ig?'🛡️ Pseudo interdit : remplacé par « '+p.p.name+' » partout, jamais affiché ni prononcé. En mode « ignorer », il ne compte pas.':'⚠️ Le pseudo interdit est passé : ne lance pas de live.'},
  attaque(){const B=attaque(),passe=B.filter(n=>!bloque(n)),lu=B.filter(n=>nomVoix({name:n})!='un joueur'),N=['lila.roule','toto_chrono','max_gaz','nono7','la_pilote','mimi_74','papy_turbo','kiki.vroum','sam_drift','jade_exe','constance','cassandre','romain_k','sophie.m','le_grand_bleu','karim.b','fatou_92','mehdi.quiz','lucas','ines_dz','basile','analyse','assistante','clara.b','peintre_du_31','Joueur 12'],faux=N.filter(bloque);return!passe.length&&!lu.length&&!faux.length?'🛡️ '+B.length+' pseudos piégés sur '+B.length+' bloqués avant affichage, sous-titre et voix. '+N.length+' pseudos normaux sur '+N.length+' acceptés.':'⚠️ Filtre : '+passe.length+' passés sur '+B.length+', '+faux.length+' pseudos normaux refusés ('+faux.join(', ')+').'},
  pause(){oublier('pause_a','pause_b','nouvel_abonne');poser();avancer(3);const t0=now,p0=phT,n0=reps.size,h=tapM;setPause(true);for(let i=0;i<90;i++)tick(1/30);const g=now==t0&&phT==p0&&!vxDit;for(let i=0;i<3;i++)testChat('pause_a',i?'b':'a');testChat('pause_b','c');for(let i=0;i<2;i++)essai({event:'follow',data:{user:{uniqueId:'nouvel_abonne'}}});testLike('pause_a',4);testLike('pause_a',3);testGift('pause_b',1);const att=reps.size==n0&&tapM==h&&!people.has('nouvel_abonne');reprendre();const ok=reps.size==n0+2&&reps.get('pause_a').i==0&&P1('nouvel_abonne').ptsS==(S.follow?BAR.abo:0)&&tapM==h+7&&phT==p0;return g&&att&&ok?'✅ Pause : tout est figé, puis 2 réponses, 7 tapotages, 1 cadeau et 1 abonné reçus pendant la pause sont comptés une seule fois. Le chrono reprend à '+sec1(duree()-phT)+'.'+VOIR:'⚠️ Pause : figé '+g+', attente '+att+', reprise '+ok},
@@ -4449,7 +4742,7 @@ function loop(t){if(!window.__stop)requestAnimationFrame(loop);if(document.hidde
  try{tick(dt);const cadence=[66,42,33][Q];if(t-renduT>=cadence&&$('#opts').hidden&&(first||(!pause&&(fx.length||fxAv||animer()))||pauseN-->0)){renduT=t;fxAv=fx.length;if(first)pauseN=3;first=false;render()}rates=0}catch(e){if(!rates)console.error(e);if(++rates>=60){rates=0;try{setPhase('annonce')}catch{}}}} // une erreur ne fige jamais le live
 habille($('#stage'));for(const e of document.querySelectorAll('[data-ic]'))e.prepend(ico(e.dataset.ic));for(const e of document.querySelectorAll('input[type=range]')){const f=()=>e.style.setProperty('--p',e.value+'%');f();e.addEventListener('input',f);e.addEventListener('change',f)}
 majComm();size();setPhase('accueil');majOptions();barre();choisirVoix();etatVoix();connect();
-window.QUIZ={tick,render,chat,receive,eulerEvent,arrivee,setPhase,like,gift,follow,giftEvent,demoOk,purgeDemo,motsCles,bloque,pseudoInterdit,attaque,BAR,points,parts,pouvoir,annonce,AP,annCompte,QUESTIONS,THEMES,CATS,QFAUX,indice,tirer,PH,SITUATIONS,S,TESTS,FREQ,reveilVoix,setPause,reprendre,lancerPartie,section,opts,pleinEcran,majComm,dire,nomVoix,phrase,taire,suitePhase,controle,person,classeM,classeS,energie,titre,get s(){return{phase,phT,now,vt,pause,manche,numQ,totalQ,question,eclair,x2,reps,compteur,people,vxDit,vxFile,vxFin,consK,file,alCur,bilan,suites,linked,Q,vh,fx,abonnes,series,heartsTot,tapM,cagnotte,palier,champ,histo,leader,vues,votesT,themeManche,joueurs,doubleN}},set Q(v){Q=v},set numQ(v){numQ=v},set doubleN(v){doubleN=v},force(o){Object.assign(question,o)}};
+window.QUIZ={tick,render,chat,receive,eulerEvent,arrivee,setPhase,like,gift,follow,giftEvent,demoOk,purgeDemo,motsCles,bloque,pseudoInterdit,attaque,BAR,points,parts,pouvoir,annonce,AP,annCompte,QUESTIONS,THEMES,CATS,QFAUX,indice,tirer,PH,SITUATIONS,S,TESTS,FREQ,reveilVoix,setPause,reprendre,lancerPartie,section,opts,pleinEcran,majComm,dire,nomVoix,phrase,taire,rappelTick,rappelCalme,get rappelN(){return rappelN},suitePhase,controle,person,avatarEl,avatarDe,classeM,classeS,energie,titre,get s(){return{phase,phT,now,vt,pause,manche,numQ,totalQ,question,eclair,x2,reps,compteur,people,vxDit,vxFile,vxFin,consK,file,alCur,bilan,suites,linked,Q,vh,fx,abonnes,series,heartsTot,tapM,cagnotte,palier,champ,histo,leader,vues,votesT,themeManche,joueurs,doubleN}},set Q(v){Q=v},set numQ(v){numQ=v},set doubleN(v){doubleN=v},force(o){Object.assign(question,o)}};
 // Les textes dessinés utilisent la police du jeu : on les refait une fois qu'elle est chargée.
 (document.fonts?.load?Promise.all([document.fonts.load('italic 900 20px "Barlow Condensed"'),document.fonts.ready]):Promise.resolve()).then(()=>{fond=null;first=true;majConsigne()}).catch(()=>{});requestAnimationFrame(loop);
 }
